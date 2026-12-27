@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>实片复核 · 漫剧导演 V3.4</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:24px clamp(16px,4vw,48px) 60px;background:#faf9f4;color:#142b34;font:16px/1.6 system-ui;overflow-wrap:anywhere}
+header,section{border-bottom:1px solid #b5c5c2;padding:14px 0}header{color:#a53923;font-weight:700}h1,h2{line-height:1.25}h1{font-size:clamp(28px,4vw,48px)}
+aside{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#142b34;color:white;padding:12px 18px;position:sticky;top:0;z-index:1}
+button,select,textarea{font:inherit;border:1px solid #9cafaf;border-radius:5px;padding:7px;color:#15343e;background:white}button{background:#a7ead5;border:0;cursor:pointer;font-weight:600;padding:8px 14px}
+figure{margin:0}img{width:100%;display:block}figcaption,small{font-size:14px;color:#435e65}b{color:#a53923}
+.strip,.grid{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr));margin:16px 0}.grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+select,textarea{display:block;width:100%;margin-top:4px}summary{color:#00655a;cursor:pointer}
+@media(max-width:650px){.strip{display:flex;overflow-x:auto}.strip figure{flex:0 0 47%}aside{font-size:14px;padding:10px}}
+</style></head><body>
+<header> MUSE　 /　实片复核　 3.4</header><h1></h1>
+<p>点击样本看原尺寸。亮度与差异按抽样计算，切镜时差异大可能正常。请另看原视频核对动作和原声，分拍时间按整段等比估算。未确认的项目保留待核。有自动提示的拍需填写备注。</p>
+<aside><span role="status"></span><button>导出复核记录</button></aside>
+<main></main><p>记录只下载到本机。使用 take34.py verdict 生成按拍修复清单。重新打开页面会清空未导出的选择。</p>
+<script>
+const data=%%DATA%%;
+const rows=[];
+function add(parent,tag,text){const x=document.createElement(tag);if(text)x.textContent=text;parent.append(x);return x}
+document.querySelector("h1").textContent=data.clip+"　/　"+data.seconds.toFixed(2)+" 秒";
+function update(){
+ const all=rows.flatMap(r=>Object.values(r.checks));
+ const pending=all.filter(x=>x==='pending').length, failed=all.filter(x=>x==='fail').length;
+ document.querySelector('[role=status]').textContent='待核 '+pending+' 项　·　异常 '+failed+' 项　·　'+(data.has_audio?'含音轨':'无音轨')
+}
+for(const region of data.comparison||[]){
+ add(document.querySelector("main"),"p",region.region+" · 与上段尾帧的平均 RGB 差异 "+region.mean_rgb_delta+" / 255　"+(region.flag?"复核接点和局部漂移":"仍需目检"))
+}
+for(const r of data.rows){
+ const el=add(document.querySelector('main'),'section');
+ const row={beat:r.beat,checks:{},note:""};rows.push(row)
+ add(el,'h2','第 '+r.beat+' 拍　'+r.start.toFixed(2)+' – '+r.end.toFixed(2)+' 秒')
+ add(el,'p',r.shot)
+ if(r.acting) add(el,'p','表演 · '+r.acting)
+ for(const [name,detail] of Object.entries(r.anchors||{})) add(el,'p','核对 '+name+' · '+detail)
+ if(r.line)add(el,'p',r.speaker+(r.offscreen?'（画外）':'')+'　“'+r.line+'”')
+ const detail=add(el,'details');add(detail,'summary','核对具体动作和状态')
+ for(const [k,v] of r.directions)add(detail,'p',k+'　'+v)
+ const strip=add(el,'div');strip.className='strip'
+ for(const frame of r.frames){
+  const fig=add(strip,'figure'),a=add(fig,'a');a.href=frame.image;a.target='_blank';a.rel='noopener'
+  const img=add(a,'img');img.alt='第 '+frame.frame+' 帧';img.src=frame.image
+  add(fig,'figcaption','#'+frame.frame+'　'+frame.at.toFixed(3)+'s')
+  add(fig,'small','亮度 '+frame.luma+'　差异 '+(frame.delta??'—'))
+  if(frame.flags.length)add(fig,'b',' '+frame.flags.join(' / '))
+ }
+ const grid=add(el,'div');grid.className='grid'
+ for(const [id,title] of Object.entries(data.checks)){
+  const sel=add(add(grid,'label',title),'select')
+  row.checks[id]='pending'
+  for(const [key,text] of Object.entries({pending:'待核',pass:'通过',fail:'异常',na:'不涉及'})){
+   if(key==='na'&&(r.required||[]).includes(id))continue
+   add(sel,'option',text).value=key
+  }
+  sel.onchange=()=>{row.checks[id]=sel.value;update()}
+ }
+ const note=add(el,'textarea');note.placeholder='记录异常时码及应保留的动作';note.setAttribute('aria-label','第 '+r.beat+' 拍备注');note.oninput=()=>row.note=note.value
+}
+update()
+document.querySelector('button').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify({token:data.token,rows},null,2)],{type:'application/json'}))
+ const a=document.createElement('a');a.href=url;a.download=data.clip+'-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)
+}
+</script></body></html>

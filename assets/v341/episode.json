@@ -1,0 +1,387 @@
+{
+  "title": "A Seat by the Door",
+  "locale": "en-US",
+  "ratio": "9:16",
+  "bible": "bible.json",
+  "production": {
+    "route": "A",
+    "episode": 1,
+    "episodes": 1,
+    "market": "US",
+    "platform": "tiktok",
+    "style": "live",
+    "storyboards": "auto",
+    "genre": "Family mystery",
+    "seconds": 60,
+    "hook": "The bride stops her sister from removing an empty chair.",
+    "conflict": "Two sisters disagree about saving a seat for their missing father.",
+    "cliffhanger": "Who is on the other side of the door?",
+    "rights": [
+      "Original text-only rehearsal."
+    ],
+    "publish": {
+      "title": "A Seat by the Door | Episode 1",
+      "caption": "Her father vanished nine years ago. Why save him a seat?",
+      "tags": [
+        "#WeddingMystery",
+        "#FamilySecrets"
+      ],
+      "ai_disclosure": true,
+      "cover_a": "A bride's hand on an empty chair. Daylight from the left.",
+      "cover_b": "A bride's hand on an empty chair. Silhouette against the window."
+    },
+    "remake": {
+      "policy": "one-to-one",
+      "source": "原创稿.md",
+      "source_seconds": 60,
+      "record": "original.json",
+      "record_hash": "7f3d5473563da6c97cae10bb5ebd9047ffab534e5ab4662f248832fc1b9b59e2",
+      "segments": [
+        {
+          "clip": "C01",
+          "scene": "S1",
+          "inherit": "Keep the extra chair in view before either sister explains it.",
+          "video_ref": false,
+          "in": 0,
+          "out": 10
+        },
+        {
+          "clip": "C02",
+          "scene": "S2",
+          "inherit": "Keep the sisters on opposite sides of the chair. Leave the doorway empty.",
+          "video_ref": false,
+          "in": 10,
+          "out": 22
+        },
+        {
+          "clip": "C03",
+          "scene": "S3",
+          "inherit": "Let the admission come before June asks for the message.",
+          "video_ref": false,
+          "in": 22,
+          "out": 37
+        },
+        {
+          "clip": "C04",
+          "scene": "S4",
+          "inherit": "Report the message in Kit's own voice. Do not show its sender.",
+          "video_ref": false,
+          "in": 37,
+          "out": 47
+        },
+        {
+          "clip": "C05",
+          "scene": "S5",
+          "inherit": "After a brief time cut, June has her coat on. Never show who is outside.",
+          "video_ref": false,
+          "in": 47,
+          "out": 60
+        }
+      ],
+      "rights": "owned",
+      "episode": 1,
+      "locale_diff": {
+        "setting": "波士顿冬季婚礼宴会厅。",
+        "relationship": "亲姐妹，父亲失踪九年。",
+        "stakes": "婚礼当日父亲可能出现。",
+        "evidence": "空椅、语音留言、口哨。",
+        "language": "美式英语，保留谁先接到电话的信息差。"
+      }
+    }
+  },
+  "clips": [
+    {
+      "id": "C01",
+      "scene": "Hall",
+      "goal": "新娘叫停撤椅，妹妹质疑为谁留座。",
+      "beats": [
+        {
+          "end": 4,
+          "shot": "June catches the chair before it slides away.",
+          "still": "June's left hand just touches the nick in the walnut rail. The indigo ribbon hangs below it.",
+          "camera": "A tight insert on the hand and chair.",
+          "visible_refs": [
+            "June",
+            "Seat",
+            "Hall"
+          ],
+          "preserves": [
+            "E11"
+          ],
+          "craft": {
+            "turn": "hook"
+          },
+          "speaker": "June",
+          "line": "Leave that one.",
+          "zh": "这把椅子别撤。",
+          "cue_ids": [
+            1
+          ]
+        },
+        {
+          "end": 10,
+          "shot": "Kit stops pulling.",
+          "still": "Kit stands screen right, her eyes on June's hand. The chair back is soft in the foreground.",
+          "camera": "Reverse to Kit at eye level.",
+          "visible_refs": [
+            "Kit",
+            "Seat",
+            "Hall"
+          ],
+          "preserves": [
+            "E12"
+          ],
+          "cut": true,
+          "speaker": "Kit",
+          "line": "June, we counted twice. Everyone's got a seat.",
+          "zh": "姐，数过两遍了，人人都有座。",
+          "cue_ids": [
+            2
+          ]
+        }
+      ],
+      "refs": [
+        "June",
+        "Kit",
+        "Hall",
+        "Seat"
+      ],
+      "sound": "Quiet hotel room tone. Natural dialogue, no music or captions."
+    },
+    {
+      "id": "C02",
+      "scene": "Hall",
+      "goal": "姐姐承认这是留给失踪父亲的位置。",
+      "beats": [
+        {
+          "end": 5,
+          "shot": "June straightens the ribbon.",
+          "still": "June stands frame left. Her left thumb is on the loose end of the indigo ribbon.",
+          "camera": "Over Kit's right shoulder, focus on June.",
+          "visible_refs": [
+            "June",
+            "Kit",
+            "Seat",
+            "Hall"
+          ],
+          "preserves": [
+            "E21"
+          ],
+          "speaker": "June",
+          "line": "Dad always sat by the door.",
+          "zh": "爸以前总坐门边。",
+          "cue_ids": [
+            3
+          ]
+        },
+        {
+          "end": 12,
+          "shot": "Kit swallows before looking up.",
+          "still": "Kit looks down at the chair. Cool window light catches her wet lower eyelid.",
+          "camera": "Reverse close-up on Kit.",
+          "visible_refs": [
+            "Kit",
+            "Hall"
+          ],
+          "preserves": [
+            "E22"
+          ],
+          "cut": true,
+          "speaker": "Kit",
+          "line": "He's been missing for nine years.",
+          "zh": "他失踪九年了。",
+          "cue_ids": [
+            4
+          ]
+        }
+      ],
+      "refs": [
+        "June",
+        "Kit",
+        "Hall",
+        "Seat"
+      ],
+      "sound": "Quiet hotel room tone. Natural dialogue, no music or captions."
+    },
+    {
+      "id": "C03",
+      "scene": "Hall",
+      "goal": "妹妹说父亲前一天联系过她。",
+      "beats": [
+        {
+          "end": 6,
+          "shot": "Kit turns her phone face down.",
+          "still": "Kit's right hand covers her own dark phone on the linen. Her brass bangle catches the window light.",
+          "camera": "Medium close-up across the table.",
+          "visible_refs": [
+            "Kit",
+            "Hall"
+          ],
+          "preserves": [
+            "E31"
+          ],
+          "speaker": "Kit",
+          "line": "He called me yesterday.",
+          "zh": "他昨天给我打电话了。",
+          "cue_ids": [
+            5
+          ]
+        },
+        {
+          "end": 10,
+          "shot": "June goes still.",
+          "still": "June looks directly at Kit, her lips parted. The doorway is out of focus behind her.",
+          "camera": "Cut to June's face, same side of the axis.",
+          "visible_refs": [
+            "June",
+            "Hall"
+          ],
+          "preserves": [
+            "E32"
+          ],
+          "cut": true,
+          "speaker": "June",
+          "line": "You spoke to him?",
+          "zh": "你跟他说话了？",
+          "cue_ids": [
+            6
+          ]
+        },
+        {
+          "end": 15,
+          "shot": "June looks down at the phone.",
+          "still": "June is seen in profile alone, looking toward the table below frame.",
+          "camera": "Hold on June as she listens.",
+          "visible_refs": [
+            "June",
+            "Hall"
+          ],
+          "preserves": [
+            "E33"
+          ],
+          "offscreen": true,
+          "speaker": "Kit",
+          "line": "I let it go to voicemail.",
+          "zh": "我没接，转语音信箱了。",
+          "cue_ids": [
+            7
+          ]
+        }
+      ],
+      "refs": [
+        "June",
+        "Kit",
+        "Hall"
+      ],
+      "sound": "Quiet hotel room tone. Natural dialogue, no music or captions."
+    },
+    {
+      "id": "C04",
+      "scene": "Hall",
+      "goal": "妹妹交代留言，请姐姐不要打开那扇门。",
+      "beats": [
+        {
+          "end": 4,
+          "shot": "June reaches for her coat.",
+          "still": "June stands next to a camel coat draped over a separate coat stand on the window side.",
+          "camera": "Medium shot from the table.",
+          "visible_refs": [
+            "June",
+            "Hall"
+          ],
+          "preserves": [
+            "E41"
+          ],
+          "speaker": "June",
+          "line": "What did he say?",
+          "zh": "他说了什么？",
+          "cue_ids": [
+            8
+          ]
+        },
+        {
+          "end": 10,
+          "shot": "Kit watches the door.",
+          "still": "Kit faces June, but her eyes are on the oak door to frame right.",
+          "camera": "Tight shot with negative space toward the door.",
+          "visible_refs": [
+            "Kit",
+            "Hall"
+          ],
+          "preserves": [
+            "E42"
+          ],
+          "cut": true,
+          "speaker": "Kit",
+          "line": "He said, whatever happens, don't open that door.",
+          "zh": "他说无论如何别开那扇门。",
+          "cue_ids": [
+            9
+          ]
+        }
+      ],
+      "refs": [
+        "June",
+        "Kit",
+        "Hall"
+      ],
+      "sound": "Quiet hotel room tone. Natural dialogue, no music or captions."
+    },
+    {
+      "id": "C05",
+      "scene": "Hall",
+      "goal": "门后传出家人熟悉的口哨声，姐姐没有开门。",
+      "beats": [
+        {
+          "end": 6,
+          "shot": "June stops a step from the door.",
+          "still": "June wears her open camel coat. The oak door is shut and its brass handle is untouched.",
+          "camera": "Wide profile, chair visible at frame left.",
+          "visible_refs": [
+            "June",
+            "Seat",
+            "Hall"
+          ],
+          "preserves": [
+            "E51"
+          ],
+          "fx": "A single short human whistle comes from the corridor."
+        },
+        {
+          "end": 13,
+          "shot": "June draws a shallow breath.",
+          "still": "June listens with her head tilted toward the door. Only the edge of the door remains in frame.",
+          "camera": "Close-up, eye level. Hold her gaze.",
+          "visible_refs": [
+            "June",
+            "Hall"
+          ],
+          "preserves": [
+            "E52"
+          ],
+          "cut": true,
+          "craft": {
+            "turn": "cliff"
+          },
+          "speaker": "June",
+          "line": "That's how Dad used to call us in.",
+          "zh": "爸以前就是这么叫我们回家的。",
+          "cue_ids": [
+            10
+          ]
+        }
+      ],
+      "refs": [
+        "June",
+        "Kit",
+        "Hall",
+        "Seat"
+      ],
+      "sound": "Quiet hotel room tone. Natural dialogue, no music or captions.",
+      "wardrobe": {
+        "June": "JuneCoat"
+      },
+      "wardrobe_change": "姐姐穿上外套，婚纱与项链保持原样。"
+    }
+  ]
+}

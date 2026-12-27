@@ -1,0 +1,23 @@
+{
+  "source": "https://dev.meta.ai/docs/pricing-rate-limits",
+  "checked": "2026-12-26",
+  "api_usd": {"video_in_sec": 0.08, "video_out_sec": 0.08, "returned_image": 0.01},
+  "cny_per_usd": 7.1,
+  "input_seconds_by_clip": {},
+  "limits": {},
+  "pilot_limits": {"video_usd": 110, "cash_cny": 2500},
+  "paid_labor_share": 0,
+  "scenario": {"views": 3000000, "qualified_share": 0.6, "rpm_usd": 0.5, "other_net_usd": 0},
+  "A": {
+    "retry": 0.3, "images_season": 40, "tts_chars_sec": 8, "tts_usd_1k": 0.08, "voice_usd": 0,
+    "script_hours": 24, "script_hour_cny": 80, "post_hours_episode": 1,
+    "post_hours_season": 0, "post_hour_cny": 60, "qa_hours": 8, "qa_hour_cny": 80,
+    "music_cny": 800, "covers_cny": 800, "tools_cny": 500, "rights_cny": 0
+  },
+  "B": {
+    "retry": 0.5, "images_season": 80, "tts_chars_sec": 0, "tts_usd_1k": 0.08, "voice_usd": 2,
+    "script_hours": 24, "script_hour_cny": 75, "post_hours_episode": 0,
+    "post_hours_season": 10, "post_hour_cny": 75, "qa_hours": 4, "qa_hour_cny": 75,
+    "music_cny": 400, "covers_cny": 300, "tools_cny": 300, "rights_cny": 0
+  }
+}

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: 'self' data:; media-src file: 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>%%TITLE%% · 动画分镜</title>
+<style>
+:root{color-scheme:light;--ink:#142b34;--note:#47616a;--red:#ad3a22;--line:#c3cfca;--paper:#faf9f4;--green:#00655a}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1440px;padding:30px clamp(20px,5vw,75px) 70px;background:var(--paper);color:var(--ink);font:16px/1.7 "Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header, .bar, .tools, .meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--ink);padding-bottom:12px}
+.brand,.mono,.clock,.index{font:600 14px/1.4 Consolas,monospace;letter-spacing:.04em}
+.brand{display:flex;align-items:center;gap:11px}
+.brand:before{content:"";height:16px;width:24px;display:inline-block;border:2px solid var(--red);background:linear-gradient(to right,transparent 35%,var(--red) 36%,var(--red) 42%,transparent 43%)}
+.meta{font-size:13px;color:var(--note)}
+h1,h2,p,pre{margin:0}
+h1{font:700 clamp(35px,4vw,62px)/1.2 "Songti SC","SimSun",serif;letter-spacing:.04em;margin:24px 0 12px}
+.look{max-width:75ch;color:var(--note);font-size:15px}
+section{margin:28px 0 45px;border-top:3px solid var(--ink)}
+.bar{padding:13px 0}
+h2{display:flex;align-items:center;gap:14px;font-size:19px}
+.index{color:var(--paper);background:var(--ink);padding:5px 9px}
+.clock,.mono{color:var(--note)}
+.goal{margin-bottom:16px}
+.duo{display:grid;grid-template-columns:minmax(0,1.37fr) minmax(0,1fr);gap:clamp(16px,2.6vw,35px)}
+figure{margin:0;min-width:0}
+figure>div{position:sticky;top:14px}
+video{object-fit:contain;width:100%;background:#17222a;display:block;max-height:62vh}
+.tools{font-size:13px;color:var(--note);margin:10px 0}
+button,summary{cursor:pointer;color:var(--green);font-weight:bold}
+button{border:0;background:transparent;padding:4px 0;font:inherit}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d97a37;outline-offset:3px}
+.beat{border-top:1px solid var(--line);display:grid;grid-template-columns:100px 1fr;gap:11px;padding:13px 0;break-inside:avoid}
+.duo .beat{grid-template-columns:1fr;gap:5px}
+.beat.active{border-top:2px solid var(--red);background:#f3eee2;padding:12px}
+.clock{align-self:start;text-align:left;font-size:14px;display:block}
+button.clock{color:var(--red);font-weight:bold}
+.camera,.fx,.checks,.files{font-size:14px;color:var(--note)}
+.fx,.camera{margin-top:4px}
+strong{font-weight:600;color:var(--ink)}
+.dialogue{font-weight:bold;color:var(--green);margin:6px 0}
+.checks{border-left:3px solid var(--green);padding:3px 13px;margin:14px 0}
+.checks p+p{margin-top:6px}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{font-size:15px}
+pre{font:15px/1.8 "Microsoft YaHei",sans-serif;background:#efeee8;white-space:pre-wrap;padding:18px;margin-top:8px}
+a{color:var(--green)}
+.files{list-style:none;padding:0;margin:8px 0 4px}
+.pending{color:var(--red)}
+.cut{font-size:12px;color:var(--red);margin-left:8px}
+footer{border-top:1px solid var(--ink);color:var(--note);padding-top:10px;font-size:13px}
+@media(max-width:920px){.duo{display:block}figure>div{position:relative;top:0}body{padding-top:18px}}
+@media(max-width:560px){.beat{grid-template-columns:1fr;gap:5px}h1{font-size:36px}.bar{gap:8px}.brand{font-size:13px}.meta{font-size:12px}section{margin-top:20px}.look{font-size:14px}}
+@media print{body{max-width:none;padding:0;font-size:11pt}figure,details,.tools{display:none}.duo{display:block}h2,.bar{break-after:avoid}section{margin-bottom:1.5em}button.clock{color:var(--ink)}}
+.ledger{margin-top:12px}
+.ledger table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+.ledger th,.ledger td{padding:8px;border-bottom:1px solid var(--line);min-width:5em}
+.scroll{overflow:auto}
+.events{margin:8px 0;padding:0;list-style:none;display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14px}
+.hint,.legend,.stage-hint{font-size:13px;color:var(--note)}
+.stagegrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(225px,1fr);gap:26px;padding:16px 0 2px}
+.plot{position:relative;align-self:center;aspect-ratio:2.8;min-height:165px;border:1px solid #98ada9;background:linear-gradient(#31594b14 1px,transparent 1px) center/10% 20%,linear-gradient(90deg,#31594b14 1px,transparent 1px) center/10% 20%,#eef3ec}
+.plot span{position:absolute;left:50%;transform:translateX(-50%);color:#54706b;font-size:12px;pointer-events:none}
+.plot span:first-child{top:3px}
+.plot span:nth-child(2){bottom:3px}
+.actor{position:absolute;transform:translate(-50%,-50%);font-size:13px;line-height:1.5;color:white;background:var(--green);border:2px solid white;box-shadow:0 1px 5px #15272326;padding:6px 10px;border-radius:20px;touch-action:none;cursor:grab;max-width:35%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actor:nth-child(even){background:#a64627}
+.actor:focus,.actor:active{z-index:2}
+.actor:active{cursor:grabbing}
+.places ul{padding:0;margin:6px 0;list-style:none;font-size:14px}
+.places button{text-decoration:underline;text-underline-offset:4px;font-weight:bold}
+.stage-hint{color:var(--red)}
+.visual,.edit-note{font-size:14px;margin:5px 0 0}
+.visual strong{color:var(--green)}
+.edit-note,.edit-note strong{color:#864021}
+@media(max-width:780px){.stagegrid{display:block}.plot{margin-bottom:14px;aspect-ratio:2}.actor{font-size:12px;padding:5px 8px}}
+@media print{details.stage{display:block}.ledger,.edit-note{display:none}}
+body[data-ratio="9:16"] video{aspect-ratio:9/16;width:auto;max-width:100%;margin:auto;max-height:72vh} @media(max-width:600px){.duo{display:block}section,pre{overflow-wrap:anywhere}}
+</style>
+<header><div class="brand">MUSE　/　漫剧分镜</div><div class="meta">%%META%%</div></header>
+<main><h1>%%TITLE%%</h1><p class="look">%%LOOK%%</p>
+%%SECTIONS%%
+</main>
+<footer>分镜为计划时点，拍摄后以实际画面和声音为准。此页仅供本地查看，无生成与上传功能。</footer>
+<script>
+for(const panel of document.querySelectorAll('details.stage')){
+  const plot=panel.querySelector('.plot'),actors=[...plot.querySelectorAll('.actor')];
+  const marks=Object.fromEntries(actors.map(a=>[a.dataset.name,JSON.parse(a.dataset.mark)]));
+  const list=panel.querySelector('ul'),hint=panel.querySelector('.stage-hint');
+  const place=(x,y)=>(x<35?'左侧':x>65?'右侧':'中央')+(y>65?'前景':y<35?'远景':'中景');
+  function update(){
+    const lines=[];
+    let dirty=false;
+    for(const a of actors){
+      const n=a.dataset.name,mark=marks[n],[x,y]=mark.at;
+      const edge=Math.min(48,100*a.offsetWidth/2/(plot.clientWidth||1));
+      const top=Math.min(48,100*a.offsetHeight/2/(plot.clientHeight||1));
+      a.style.left=Math.max(edge,Math.min(100-edge,x))+'%';
+      a.style.top=Math.max(top,Math.min(100-top,y))+'%';
+      const li=document.createElement('li');
+      li.textContent=n+'　'+place(x,y)+' ('+x+', '+y+') · '+mark.landmark+'，面朝'+mark.facing;
+      lines.push(li);
+      if(JSON.stringify(mark.at)!==JSON.stringify(JSON.parse(a.dataset.mark).at))dirty=true;
+    }
+    list.replaceChildren(...lines);
+    hint.textContent=dirty?'改动尚未写入分镜。导出后核对人物朝向、地标和视线，再由导演重新编译。':'';
+  }
+  for(const a of actors){
+    const mark=marks[a.dataset.name];
+    function put(x,y){mark.at=[x,y].map(n=>Math.max(0,Math.min(100,Math.round(n))));update()}
+    a.onpointerdown=e=>{if(e.button===0){a.focus();a.setPointerCapture(e.pointerId)}};
+    a.onpointermove=e=>{
+      if(!a.hasPointerCapture(e.pointerId))return;
+      const r=plot.getBoundingClientRect();
+      put((e.clientX-r.left)*100/r.width,(e.clientY-r.top)*100/r.height);
+    };
+    a.onkeydown=e=>{
+      const step={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+      if(!step)return;
+      e.preventDefault();const speed=e.shiftKey?5:1;
+      put(mark.at[0]+speed*step[0],mark.at[1]+speed*step[1]);
+    };
+  }
+  panel.querySelector('.reset-stage').onclick=()=>{
+    for(const a of actors)marks[a.dataset.name].at=JSON.parse(a.dataset.mark).at;
+    update();
+  };
+  panel.querySelector('.save-stage').onclick=()=>{
+    const link=document.createElement('a'),data=JSON.stringify({id:panel.dataset.clip,stage:marks},null,2);
+    link.download=panel.dataset.clip+'-stage.json';
+    link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+  };
+  new ResizeObserver(update).observe(plot);
+  update();
+}
+let stopReading;
+for(const section of document.querySelectorAll('section')){
+  const reading=section.querySelector('.rehearsal');
+  if(reading){
+    const keys=[...section.querySelectorAll('button.clock')];
+    const play=reading.querySelector('.read-all'), cancel=reading.querySelector('.read-stop');
+    const status=reading.querySelector('[role=status]');
+    let timer;
+    function stop(){
+      clearTimeout(timer);
+      for(const btn of keys)btn.closest('.beat').classList.remove('active');
+      play.disabled=false;
+      cancel.disabled=true;
+      status.textContent='文字计时 · 无声画';
+    }
+    function run(from,to){
+      if(stopReading)stopReading();
+      stopReading=stop;
+      cancel.disabled=false;
+      play.disabled=true;
+      const start=performance.now();
+      function tick(){
+        const t=from+(performance.now()-start)/1000;
+        if(t>=to){stop();status.textContent='本次排练结束';return}
+        for(const [index,btn] of keys.entries()){
+          const on=t>=+btn.dataset.a&&t<+btn.dataset.b;
+          btn.closest('.beat').classList.toggle('active',on);
+          if(on)status.textContent='第 '+(index+1)+' 拍 · '+Math.floor(t)+' / '+to+' 秒 · 无声画';
+        }
+        timer=setTimeout(tick,100);
+      }
+      tick();
+    }
+    cancel.onclick=stop;
+    play.onclick=()=>run(0,+keys[keys.length-1].dataset.b);
+    keys.forEach(btn=>btn.onclick=()=>run(+btn.dataset.a,+btn.dataset.b));
+  }
+  const video=section.querySelector('video');
+  if(!video)continue;
+  const buttons=Array.from(section.querySelectorAll('button.clock'));
+  const status=section.querySelector('.status');
+  const reset=section.querySelector('.play-all');
+  const scale=()=>Number.isFinite(video.duration)&&video.duration>0?video.duration/Number(video.dataset.target):1;
+  let stop=null;
+  function update(){
+    let t=video.currentTime;
+    if(stop!==null && t>=stop-.015){
+      video.pause();
+      t=Math.max(0,stop-1/24);
+      stop=null;
+      video.currentTime=t;
+    }
+    const targetTime=t/scale();
+    buttons.forEach(btn=>btn.closest('.beat').classList.toggle('active',targetTime>=+btn.dataset.a&&targetTime<+btn.dataset.b));
+  }
+  function tick(){
+    update();
+    if(!video.paused)requestAnimationFrame(tick);
+  }
+  function show(t,end){
+    if(video.error){status.textContent='预演文件不可用，请检查文件位置';return}
+    if(video.readyState===0){
+      video.onloadedmetadata=()=>{video.onloadedmetadata=null;show(t,end)};
+      video.load();
+      return;
+    }
+    stop=end===null?null:end*scale();
+    video.currentTime=t*scale();
+    video.play().catch(()=>{status.textContent='请在播放器中点播放'});
+  }
+  video.addEventListener('play',tick);
+  video.addEventListener('timeupdate',update);
+  video.addEventListener('seeked',update);
+  video.addEventListener('ended',()=>{stop=null});
+  video.addEventListener('error',()=>{status.textContent='找不到预演视频，请检查文件位置'});
+  buttons.forEach(btn=>btn.addEventListener('click',()=>show(+btn.dataset.a,+btn.dataset.b)));
+  reset.addEventListener('click',()=>show(0,null));
+  update();
+}
+</script>
+</html>

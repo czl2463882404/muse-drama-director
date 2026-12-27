@@ -1,0 +1,109 @@
+{
+  "title": "The Second Tick",
+  "locale": "en-US",
+  "ratio": "9:16",
+  "production": {
+    "storyboards": "auto"
+  },
+  "look": "Live-action. Warm practical light from the left, cool window fill. Restrained contrast.",
+  "assets": {
+    "Nora": {
+      "role": "character",
+      "desc": "A 38-year-old Chicago watchmaker with dark cropped hair in a navy apron.",
+      "anchors": "A white streak at the right temple.",
+      "draw": "A 38-year-old Chicago watchmaker with dark cropped hair in a navy apron.",
+      "path": "media/Nora.png",
+      "speech": {
+        "tone": "low and measured",
+        "wpm": 145
+      }
+    },
+    "Eli": {
+      "role": "character",
+      "desc": "A 30-year-old courier in a tan jacket.",
+      "anchors": "Close red curls and a split left eyebrow.",
+      "draw": "A 30-year-old courier in a tan jacket.",
+      "path": "media/Eli.png"
+    },
+    "Shop": {
+      "role": "place",
+      "desc": "A Chicago watch repair shop after closing.",
+      "anchors": "A green banker lamp at camera left and a frosted window at the rear.",
+      "draw": "A Chicago watch repair shop after closing.",
+      "path": "media/Shop.png"
+    },
+    "Watch": {
+      "role": "prop",
+      "desc": "A closed silver pocket watch.",
+      "anchors": "Hexagonal case, two parallel scratches below the hinge, no chain.",
+      "draw": "A closed silver pocket watch.",
+      "path": "media/Watch.png"
+    }
+  },
+  "clips": [
+    {
+      "id": "A",
+      "scene": "Shop",
+      "refs": [
+        "Nora",
+        "Eli",
+        "Shop",
+        "Watch"
+      ],
+      "beats": [
+        {
+          "end": 4,
+          "shot": "Eli slides the watch across the counter with his right index finger.",
+          "camera": "Tight insert. The hinge faces Nora.",
+          "speaker": "Eli",
+          "offscreen": true,
+          "line": "He said you'd know what to do.",
+          "visible_refs": [
+            "Shop",
+            "Watch"
+          ]
+        },
+        {
+          "end": 8,
+          "cut": true,
+          "shot": "Nora stops the watch with her left thumb.",
+          "acting": "Her eyes stay on the hinge. Her thumb goes still before she speaks.",
+          "speaker": "Nora",
+          "line": "My brother's been dead for years."
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "scene": "Shop",
+      "refs": [
+        "Nora",
+        "Eli",
+        "Shop",
+        "Watch"
+      ],
+      "join": "reverse",
+      "beats": [
+        {
+          "end": 4,
+          "shot": "Eli looks screen left at Nora.",
+          "acting": "His half-smile fades as he sees her expression.",
+          "speaker": "Eli",
+          "line": "Then who paid me this morning?"
+        },
+        {
+          "end": 8,
+          "cut": true,
+          "shot": "The closed watch stays under Nora's left thumb.",
+          "camera": "Macro insert on the scratches.",
+          "visible_refs": [
+            "Watch",
+            "Shop"
+          ],
+          "fx": "Two isolated ticks, one second apart.",
+          "hold_reason": "保留两次走针声和第二声后的停顿"
+        }
+      ]
+    }
+  ]
+}

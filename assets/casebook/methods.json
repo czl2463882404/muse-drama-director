@@ -1,0 +1,308 @@
+[
+  {
+    "id": "d6c59f605b",
+    "method": "dialogue",
+    "label": "餐厅卖车争执",
+    "tags": [
+      "dialogue",
+      "reverse",
+      "conflict",
+      "prop"
+    ],
+    "scope": "15 秒 · 横屏",
+    "evidence": "sampled",
+    "guide": "让人物手上的动作随一句话发生变化。正反打保留同一动作的方向。",
+    "check": "听者有没有在关键字之前提前反应？",
+    "cue": "Let the line land before any visible listener reacts. Keep the focus on the current speaker.",
+    "source": "https://github.com/freebeatfit/awesome-muse-video-2-prompts/blob/main/data/prompts.json",
+    "original": "https://fal.ai/models/meta/muse-video-2/text-to-video?share=0d1d804b-68f0-4af8-9e6a-d167dda2f4e6",
+    "probe": {
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "15.000000",
+      "nb_frames": "360",
+      "scene_candidates": [
+        "3.958333",
+        "8.041667",
+        "11.083333"
+      ]
+    }
+  },
+  {
+    "id": "fc516d314d",
+    "method": "reaction",
+    "label": "家庭聚会的双人交锋",
+    "tags": [
+      "reaction",
+      "dialogue",
+      "reveal",
+      "conflict"
+    ],
+    "scope": "30 秒 · 竖屏",
+    "evidence": "sampled",
+    "guide": "在揭示发生时留在听者脸上，让看见和被看见有先后。",
+    "check": "只有已出现的人和物能推动反转。不能替原片添加来电或人物。",
+    "cue": "Let the new information register in the eyes first. Keep the response small and unforced.",
+    "source": "https://github.com/mofa-si/awesome-muse-video-2-videos/blob/main/data/collection.json",
+    "original": "https://x.com/RonRauwerda/status/2133502541497520191",
+    "probe": {
+      "width": 720,
+      "height": 1280,
+      "avg_frame_rate": "24/1",
+      "duration": "30.000000",
+      "nb_frames": "720",
+      "scene_candidates": [
+        "8.291667",
+        "12.125",
+        "15.875",
+        "24.416667"
+      ]
+    }
+  },
+  {
+    "id": "075bda5eb6",
+    "method": "contact",
+    "label": "众人面前的低声对峙",
+    "tags": [
+      "contact",
+      "crowd",
+      "conflict",
+      "prop"
+    ],
+    "scope": "25 秒 · 上下对照",
+    "evidence": "sampled",
+    "guide": "保住接触前后双方的空间关系。让观众分清谁发起、谁承受。",
+    "check": "检查接触点、遮挡与角色左右侧，避免只剩两只没有归属的手。",
+    "cue": "Make the point of contact readable. Keep each hand connected to its own wrist throughout.",
+    "source": "https://github.com/mofa-si/awesome-muse-video-2-videos/blob/main/data/collection.json",
+    "original": "https://x.com/maxescu/status/2135865930135777384",
+    "probe": {
+      "width": 1280,
+      "height": 1440,
+      "avg_frame_rate": "24/1",
+      "duration": "25.000000",
+      "nb_frames": "600",
+      "scene_candidates": []
+    }
+  },
+  {
+    "id": "93eef6787c",
+    "method": "closeup",
+    "label": "告别独白",
+    "tags": [
+      "closeup",
+      "reaction",
+      "monologue",
+      "ending"
+    ],
+    "scope": "25 秒 · 上下对照",
+    "evidence": "sampled",
+    "guide": "在最后一句之前先有眼神变化，余下的时间只留一次自然反应。",
+    "check": "不要额外延长本集，不用凝固的面部替代活的停顿。",
+    "cue": "Let the eyes settle before the last words. Keep a trace of natural movement through the remaining silence.",
+    "source": "https://github.com/mofa-si/awesome-muse-video-2-videos/blob/main/data/collection.json",
+    "original": "https://x.com/maxescu/status/2135099680971514178",
+    "probe": {
+      "width": 1280,
+      "height": 1440,
+      "avg_frame_rate": "24/1",
+      "duration": "25.000000",
+      "nb_frames": "600",
+      "scene_candidates": []
+    }
+  },
+  {
+    "id": "8e63a9fcb7",
+    "method": "discovery",
+    "label": "父亲接错狗",
+    "tags": [
+      "discovery",
+      "family",
+      "reveal",
+      "prop"
+    ],
+    "scope": "实测 28.83 秒 · 竖屏",
+    "evidence": "sampled",
+    "guide": "从人物看向的方向找到证据，再让观众看见发现的后果。",
+    "check": "别让证据抢在对应信息之前清晰出现。",
+    "cue": "Follow the direction of the gaze to the evidence. Let its significance register only once it is visible.",
+    "source": "https://github.com/mofa-si/awesome-muse-video-2-videos/blob/main/data/collection.json",
+    "original": "https://x.com/venturetwins/status/2133637348395266115",
+    "probe": {
+      "width": 720,
+      "height": 1280,
+      "avg_frame_rate": "5528/231",
+      "duration": "28.833333",
+      "nb_frames": "691",
+      "scene_candidates": []
+    }
+  },
+  {
+    "id": "0525ea2c2b",
+    "method": "negotiation",
+    "label": "试镜桌前两个人",
+    "tags": [
+      "negotiation",
+      "dialogue",
+      "reverse",
+      "conflict"
+    ],
+    "scope": "18 秒 · 只读提示词",
+    "evidence": "prompt",
+    "guide": "用同一空间里双方说话方式的差别表现主导权转移。",
+    "check": "双方应答节奏要有区别，不要复述原案例的台词。",
+    "cue": "Keep the question and reply distinct in rhythm. Let the shift in leverage come through the delivery.",
+    "source": "https://github.com/freebeatfit/awesome-muse-video-2-prompts/blob/main/data/prompts.json",
+    "original": null,
+    "probe": null
+  },
+  {
+    "id": "f544ab8474",
+    "method": "voices",
+    "label": "电梯争吵",
+    "tags": [
+      "voices",
+      "dialogue",
+      "conflict"
+    ],
+    "scope": "20 秒 · 只读提示词",
+    "evidence": "prompt",
+    "guide": "把发声角色和听者分别标清。画外音与镜头里的人分开处理。",
+    "check": "无真实声样时不能引用音频编号。检查每句归属。",
+    "cue": "Keep the voices distinct. Each line belongs to its named speaker alone.",
+    "source": "https://github.com/freebeatfit/awesome-muse-video-2-prompts/blob/main/data/prompts.json",
+    "original": null,
+    "probe": null
+  },
+  {
+    "id": "8d150fea4b",
+    "method": "task",
+    "label": "面包店打烊",
+    "tags": [
+      "task",
+      "dialogue",
+      "prop",
+      "longtake"
+    ],
+    "scope": "16 秒 · 只读提示词",
+    "evidence": "prompt",
+    "guide": "让对白落在手中工作自然进行的过程里。",
+    "check": "前后物件状态不复位，未写切镜不能另加切镜。",
+    "cue": "Carry the manual action through the exchange without resetting it between lines.",
+    "source": "https://github.com/freebeatfit/awesome-muse-video-2-prompts/blob/main/data/prompts.json",
+    "original": null,
+    "probe": null
+  },
+  {
+    "id": "77fa1cb4b1",
+    "method": "handoff",
+    "label": "吧台滑杯续拍",
+    "tags": [
+      "handoff",
+      "prop",
+      "continuation",
+      "contact"
+    ],
+    "scope": "只读提示词",
+    "evidence": "prompt",
+    "guide": "同一件物品交接时先看接触与释放，再看落稳后的持有者。",
+    "check": "检查数量、抓握点、正反面、标记和交接方向。",
+    "cue": "Keep the same object visible from first contact through release. Preserve its orientation and markings as the grip changes.",
+    "source": "https://github.com/plykitai/awesome-muse-video-2-prompts/blob/main/data/showcases.json",
+    "original": "https://plykit.ai/muse-video-2/prompts?case=MV2-05",
+    "probe": null
+  },
+  {
+    "id": "d092cde504",
+    "method": "pursuit",
+    "label": "双人高速追逐",
+    "tags": [
+      "pursuit",
+      "combat",
+      "fantasy",
+      "longtake"
+    ],
+    "scope": "只读提示词",
+    "evidence": "prompt",
+    "guide": "让观众看清追赶双方的前后关系和距离变化。",
+    "check": "只按原稿超越，不互穿，不无故换位。",
+    "cue": "Keep the gap between pursuer and target readable. Preserve their relative order through the chase unless a pass is specified.",
+    "source": "https://github.com/apimodels/muse-video-2-prompts/blob/main/prompts.jsonl",
+    "original": "https://x.com/7998l201/status/2106699139908276470",
+    "probe": null
+  },
+  {
+    "id": "6972deccb5",
+    "method": "scale",
+    "label": "街头巨物与视角",
+    "tags": [
+      "scale",
+      "fantasy",
+      "city",
+      "discovery"
+    ],
+    "scope": "只读提示词",
+    "evidence": "prompt",
+    "guide": "借前景遮挡、投影和地标表现巨物尺度。",
+    "check": "沿用已有地标，不改变拍摄视角。",
+    "cue": "Keep the scale of the existing surroundings consistent. Let occlusion and cast shadows establish the size of the subject.",
+    "source": "https://github.com/freebeatfit/awesome-muse-video-2-prompts/blob/main/data/prompts.json",
+    "original": "https://research.meta.ai/blog/muse-video2-and-image2",
+    "probe": null
+  },
+  {
+    "id": "1af89e9be7",
+    "method": "identity",
+    "label": "同一人物状态变化",
+    "tags": [
+      "identity",
+      "continuation",
+      "reaction"
+    ],
+    "scope": "只读提示词",
+    "evidence": "prompt",
+    "guide": "区分短时状态和固定身份特征。",
+    "check": "显式换装、年龄变化与变身优先。",
+    "cue": "Keep facial proportions and permanent features consistent as the visible surface details change.",
+    "source": "https://github.com/mofa-si/awesome-muse-video-2-videos/blob/main/data/collection.json",
+    "original": "https://x.com/chrisonss/status/2134352487024849005",
+    "probe": null
+  },
+  {
+    "id": "263c351e68",
+    "method": "bridge",
+    "label": "同机位细微反应",
+    "tags": [
+      "reaction",
+      "closeup",
+      "continuation"
+    ],
+    "scope": "只读提示词",
+    "evidence": "prompt",
+    "guide": "接着人物已有的表情继续。",
+    "check": "避免过接点后又眨眼或重演一次。",
+    "cue": "Continue the expression already in progress. Let the next change emerge gradually without replaying the previous reaction.",
+    "source": "https://github.com/joguray821/muse-video-prompts-hub/blob/main/data/prompts.json",
+    "original": "https://x.com/second_bassoon/status/2133697799141146822",
+    "probe": null
+  },
+  {
+    "id": "efacdda422",
+    "method": "speech",
+    "label": "单人对白口型",
+    "tags": [
+      "voices",
+      "monologue",
+      "closeup"
+    ],
+    "scope": "只读提示词",
+    "evidence": "prompt",
+    "guide": "单人近景保留清楚的唇形。",
+    "check": "核对尾音和闭口。画外音不套用。",
+    "cue": "Keep articulation precise and natural. Let the lips relax at the end of the line.",
+    "source": "https://github.com/joguray821/muse-video-prompts-hub/blob/main/data/prompts.json",
+    "original": "https://x.com/daiusami/status/2135139468046942236",
+    "probe": null
+  }
+]

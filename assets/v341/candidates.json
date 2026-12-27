@@ -1,0 +1,47 @@
+[
+  {
+    "title": "门边的座位",
+    "region": "美国",
+    "episode": 1,
+    "scope": "原创文字稿全篇",
+    "seconds": 60,
+    "checks": {
+      "conflict": {
+        "at": 0,
+        "level": "keep",
+        "observation": "婚礼前多出一把椅子。",
+        "transfer": "保留空椅与父亲的关系。"
+      },
+      "action": {
+        "at": 1,
+        "level": "keep",
+        "observation": "新娘按住椅背。",
+        "transfer": "在首帧露出左手、缺口与蓝带。"
+      },
+      "locale": {
+        "at": 12,
+        "level": "keep",
+        "observation": "失踪的父亲习惯坐门边。",
+        "transfer": "选择酒店宴会厅。"
+      },
+      "reveal": {
+        "at": 23,
+        "level": "keep",
+        "observation": "妹妹接到来电。",
+        "transfer": "不提前泄露留言内容。"
+      },
+      "ending": {
+        "at": 54,
+        "level": "keep",
+        "observation": "门外响起口哨。",
+        "transfer": "留在姐姐反应，不开门。"
+      },
+      "production": {
+        "at": 48,
+        "level": "keep",
+        "observation": "姐姐已穿上外套。",
+        "transfer": "换装继承定妆。"
+      }
+    }
+  }
+]

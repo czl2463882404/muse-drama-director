@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muse 漫剧导演 V3.5 · 欧美转绘"
+  short_description: "原剧拆镜、英文改编、真人定妆与电影分镜、图生视频，默认不建模"
+  default_prompt: "用 $muse-drama-director 将这一集改成美式英语竖屏短剧。保留原场次目的、关键动作、反转与集尾，按原片拆镜，先做本剧真人定妆与电影分镜首帧指令，再准备图生视频。默认不建模，做到待开拍。"

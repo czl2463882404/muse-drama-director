@@ -1,0 +1,56 @@
+{
+  "casting": {
+    "June": {
+      "age": 33,
+      "identity": "a Boston pastry chef",
+      "face": "a heart-shaped face, brown eyes and a faint scar above her left eyebrow",
+      "hair": "dark curls pinned into a low bun",
+      "wardrobe": "an ivory silk wedding dress with a square neck",
+      "accessory": "a single row of small pearls",
+      "speech": {
+        "accent": "General American",
+        "tone": "low, controlled and precise",
+        "wpm": 148
+      },
+      "path": "media/Seat/June.png",
+      "views": "media/Seat/JuneViews.png",
+      "outfits": {
+        "JuneCoat": {
+          "path": "media/Seat/JuneCoat.png",
+          "wardrobe": "an open camel coat over the same square-neck ivory wedding dress"
+        }
+      }
+    },
+    "Kit": {
+      "age": 29,
+      "identity": "her younger sister and a freelance photographer",
+      "face": "a freckled nose and grey eyes",
+      "hair": "auburn hair cut to the jaw",
+      "wardrobe": "a deep green satin bridesmaid dress",
+      "accessory": "a thin brass bangle on her right wrist",
+      "speech": {
+        "accent": "General American",
+        "tone": "quick, slightly breathless",
+        "wpm": 148
+      },
+      "path": "media/Seat/Kit.png",
+      "views": "media/Seat/KitViews.png"
+    }
+  },
+  "assets": {
+    "Hall": {
+      "role": "place",
+      "path": "media/Seat/Hall.png",
+      "draw": "An empty Boston hotel dining room before a wedding. Frosted windows left, an oak service door right. Late winter daylight falls across white linen.",
+      "desc": "An empty Boston hotel dining room before a wedding. Frosted windows left, an oak service door right. Late winter daylight falls across white linen.",
+      "ratio": "9:16"
+    },
+    "Seat": {
+      "role": "prop",
+      "path": "media/Seat/Seat.png",
+      "draw": "One walnut chair with a nick on the left rail and a narrow indigo ribbon tied to the left upright. No lettering.",
+      "desc": "One walnut chair with a nick on the left rail and a narrow indigo ribbon tied to the left upright. No lettering.",
+      "ratio": "9:16"
+    }
+  }
+}

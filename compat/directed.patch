@@ -1,0 +1,54 @@
+diff --git a/scripts/lib/media_utils.py b/scripts/lib/media_utils.py
+index c6d21b8..55d5ee2 100644
+--- a/scripts/lib/media_utils.py
++++ b/scripts/lib/media_utils.py
+@@ -477,7 +477,7 @@ def build_video_prompt(
+     prompt: str,
+     kinds: Optional[List[str]] = None,
+     ratio: Optional[str] = None,
+-    duration: Optional[int] = 6,
++    duration: Optional[int] = None,
+     mode: str = "auto",
+     resolution: Optional[str] = None,
+     extra: Optional[str] = None,
+@@ -485,6 +485,11 @@ def build_video_prompt(
+     """构造 Muse Video 2 专用提示词（支持文生视频 / 图生视频 / edit / extend / 多模态参考）。"""
+     user_prompt = (prompt or "").strip()
+     kinds = list(kinds or [])
++    if mode == "directed":
++        # 导演已区分定妆图、首帧、硬切与连续续拍。复制音轨的指令必须独占末行。
++        if ratio or duration is not None or resolution or extra:
++            raise ValueError("directed 模式不追加画幅、时长、画质或附加要求")
++        return user_prompt
+     has_ref = bool(kinds)
+     dur = clamp_video_duration(duration)
+     std_ratio = normalize_ratio(ratio)
+diff --git a/scripts/muse_media.py b/scripts/muse_media.py
+index 42d6ea0..6c55995 100755
+--- a/scripts/muse_media.py
++++ b/scripts/muse_media.py
+@@ -265,7 +265,11 @@ def cmd_media(args: argparse.Namespace, cfg: AppConfig, store: ProfileStore, kin
+         "timeout": args.timeout,
+     }
+     if kind == "video":
+-        payload["duration"] = args.duration
++        if args.mode == "directed" and any(
++            v is not None for v in (args.ratio, args.duration, args.resolution, args.extra)
++        ):
++            raise ValueError("directed 模式使用完整导演指令，请将画幅、时长和其他要求写进提示词")
++        payload["duration"] = args.duration if args.mode == "directed" or args.duration is not None else 6
+         payload["mode"] = args.mode
+         payload["resolution"] = args.resolution
+     else:
+@@ -381,8 +385,9 @@ def build_parser() -> argparse.ArgumentParser:
+     p_vid.add_argument("--prompt-file", help="从文件读取提示词")
+     p_vid.add_argument("--ref", action="append", default=[], help="参考素材（图/视频/音频/文档，可重复多次）")
+     p_vid.add_argument("--ratio", help="画幅比例：21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16")
+-    p_vid.add_argument("--duration", type=int, default=6, help="视频时长 4-30 秒（默认 6）")
+-    p_vid.add_argument("--mode", choices=("auto", "edit", "extend"), default="auto", help="有参考视频时的模式：auto / edit / extend")
++    p_vid.add_argument("--duration", type=int, help="视频时长 4-30 秒（默认 6）")
++    p_vid.add_argument("--mode", choices=("auto", "edit", "extend", "directed"), default="auto",
++                       help="auto / edit / extend，或 directed 原样发送含画幅、时长和附件用途的完整导演指令")
+     p_vid.add_argument("--resolution", help="画质规格提示，如 1080p / 720p")
+     p_vid.add_argument("--output", "-o", help="输出文件路径或目录")
+     p_vid.add_argument("--profile", help="强制指定 Profile（留空自动多号轮换）")

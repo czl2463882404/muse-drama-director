@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>导演案例库 · Muse V3.4</title>
+<style>
+:root{--ink:#142b34;--note:#435e65;--red:#a53923;--line:#bccac4;--paper:#faf9f4;--green:#00655a}*{box-sizing:border-box}
+body{margin:auto;max-width:1180px;padding:28px clamp(16px,5vw,60px) 64px;background:var(--paper);color:var(--ink);font:16px/1.65 "Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header,.row,nav,.end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid var(--ink);padding-bottom:12px}.brand,time,code{font:600 14px Consolas,monospace;letter-spacing:.04em}
+.brand:before{content:"";height:14px;width:22px;display:inline-block;border:2px solid var(--red);background:linear-gradient(to right,transparent 35%,var(--red) 36%,var(--red) 42%,transparent 43%);margin-right:12px;vertical-align:middle}
+h1{font:700 clamp(34px,5vw,54px)/1.2 SimSun,serif;letter-spacing:.045em;margin:30px 0 10px}
+p,h2{margin:0}p{color:var(--note)}button,input,select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:5px;min-height:44px;padding:7px 12px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover,summary:hover{color:var(--red)}:focus-visible{outline:3px solid #e5a657;outline-offset:2px}
+.filters{margin:22px 0 12px;display:grid;gap:10px;grid-template-columns:2.5fr 1fr 1fr 1fr auto}
+nav{justify-content:start;gap:8px}nav button{font-size:14px;min-height:34px;background:transparent;border:0;padding:4px 9px;color:var(--green)}
+nav button[aria-pressed=true],#reset{background:var(--ink);color:white}
+#status{margin-top:22px;border-bottom:2px solid var(--ink);padding-bottom:8px;font-size:14px;color:var(--note)}
+article{display:grid;grid-template-columns:154px minmax(0,1fr);gap:20px;padding:21px 0;border-bottom:1px solid var(--line)}
+aside{font-size:14px;color:var(--note)}aside b{display:block;margin-bottom:6px;color:var(--green)}aside code{display:block;margin-bottom:5px}article h2{font-size:20px;line-height:1.4}article p{margin:6px 0}
+small{font-size:14px;color:var(--note)}a,summary{color:var(--red);text-underline-offset:4px}summary{font-size:14px}
+details{margin:10px 0}pre{white-space:pre-wrap;background:#efece3;padding:14px;line-height:1.6;font-size:15px}
+.end{margin-top:10px;font-size:14px;justify-content:start;gap:16px}#more{display:block;margin:25px auto}[hidden]{display:none!important}
+@media(max-width:850px){.filters{grid-template-columns:1fr 1fr}input{grid-column:1/-1}article{grid-template-columns:1fr;gap:6px}aside{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}aside b,aside code{margin:0}article h2{font-size:18px}header{font-size:13px}nav{gap:2px}}
+</style></head><body>
+<header><div class="brand">MUSE　/　导演案例库</div><time id="date"></time></header>
+<h1>按场景找拍法</h1>
+<p id="intro"></p>
+<div class="filters"><input id="q" type="search" aria-label="检索案例" placeholder="搜索中英文场景、标题或案例编号">
+<select id="kind" aria-label="证据范围"><option value="all">全部记录</option><option value="curated">精选手法</option><option value="sampled">抽帧核对</option><option value="pair">有词有 MP4</option><option value="prompt">有提示词</option></select>
+<select id="ratio" aria-label="画幅"><option value="">全部画幅</option><option>9:16</option><option>16:9</option><option>4:3</option><option>3:4</option><option>1:1</option><option>21:9</option><option value="unknown">未标画幅</option></select>
+<select id="model" aria-label="模型"><option value="">全部模型</option><option value="Video">视频模型</option><option value="Image">图片模型</option></select>
+<button id="reset">重置</button></div>
+<nav aria-label="常用场景" id="quick"></nav>
+<div role="status" id="status"></div><main id="list"></main><button id="more">显示更多</button>
+<footer style="margin-top:32px"><small>索引来源　<a href="https://github.com/xianyu110/awesome-muse-video-2-prompts" target="_blank" rel="noopener noreferrer">xianyu110 / awesome-muse-video-2-prompts</a>　·　<a href="https://github.com/xianyu110/awesome-muse-video-2-prompts/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">第三方来源</a></small>
+<details><summary>上游许可</summary><p lang="en">MIT License<br><br>Copyright (c) 2026 xianyu110<br><br>Permission is hereby granted, free of charge, to any person obtaining a copy<br>of this software and associated documentation files (the "Software"), to deal<br>in the Software without restriction, including without limitation the rights<br>to use, copy, modify, merge, publish, distribute, sublicense, and/or sell<br>copies of the Software, and to permit persons to whom the Software is<br>furnished to do so, subject to the following conditions:<br><br>The above copyright notice and this permission notice shall be included in all<br>copies or substantial portions of the Software.<br><br>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR<br>IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,<br>FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE<br>AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER<br>LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,<br>OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE<br>SOFTWARE.<br></p></details></footer>
+<noscript>本页需启用本地 JavaScript。也可使用 casebook.py search。</noscript>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>
+const el=id=>document.getElementById(id),{date,rows,cards,labels,patterns}=JSON.parse(el('data').textContent)
+const filters=['q','kind','ratio','model'].map(el),[q,kind,ratio,model]=filters
+const methods=Object.keys(cards),list=el('list')
+const patterns2=Object.entries(patterns).map(([k,[a,b]])=>[k,new RegExp(a+'|(?:^|[^a-z])(?:'+b+')(?![a-z])','i')])
+const add=(parent,name,txt)=>{const node=document.createElement(name);if(txt!==undefined)node.textContent=txt;parent.append(node);return node}
+const link=(parent,label,url)=>{if(!url||!/^https:\/\//i.test(url))return;const a=add(parent,'a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+el('date').textContent='V3.4　/　'+date
+el('intro').textContent=rows.length.toLocaleString('en-US')+' 条本地索引，'+methods.length+' 条精选手法。只有精选手法参与英文编译。外链需联网，样片未随包下载。'
+let limit=20
+function render(reset=true){
+ if(reset)limit=20
+ const query=q.value.trim().toLowerCase(),parts=query.split(/\s+/).filter(Boolean)
+ const signals=patterns2.filter(([k,x])=>x.test(query)||parts.includes(k)).map(([k])=>k)
+ const results=[]
+ for(const r of rows){
+  const c=cards[r.id]
+  if(kind.value==='curated'&&!c||kind.value==='sampled'&&c?.evidence!=='sampled'||kind.value==='pair'&&!(r.mp4&&r.has_prompt)||kind.value==='prompt'&&!r.has_prompt)continue
+  if(ratio.value&&(r.ratio||'unknown')!==ratio.value||model.value&&!r.model.includes(model.value))continue
+  const text=[r.title,r.en,r.id,r.source,c?.label||''].join(' ').toLowerCase()
+  const hits=signals.filter(k=>r.tags.includes(k)).length
+  const exact=parts.filter(w=>text.includes(w)).length
+  if(query&&!hits&&!exact)continue
+  const score=query?hits*5+exact*3+(text.includes(query)?16:0)+(c?3+4*hits+(signals.includes(c.method)?5:0):0)+Number(!!r.mp4)+Number(r.has_prompt):c?100-methods.indexOf(r.id):Number(!!r.mp4)+Number(r.has_prompt)
+  results.push({r,c,score})
+ }
+ results.sort((a,b)=>b.score-a.score)
+ list.replaceChildren()
+ el('status').textContent=results.length?'匹配 '+results.length+' 条　·　显示 '+Math.min(results.length,limit)+' 条　·　画幅按上游字段筛选':'没有匹配结果，请换个关键词或重置筛选。'
+ for(const {r,c} of results.slice(0,limit)){
+  const article=add(list,'article'),side=add(article,'aside'),body=add(article,'div')
+  add(side,'b',c?c.evidence==='sampled'?'精选 · 已抽帧':'精选 · 仅读提示词':'索引 · 未核验')
+  add(side,'code',r.id)
+  add(side,'div',r.ratio||'画幅未标')
+  const detail=c?.scope?.split(' · ')[0]
+  if(detail!=='只读提示词')add(side,'div',detail||(r.seconds?r.seconds+' 秒':'时长未标'))
+  add(body,'h2',c?.label||r.title)
+  add(body,'small',[...new Set(r.tags.map(k=>labels[k]).filter(Boolean))].join('　·　')||r.model)
+  if(c){
+   add(body,'p',c.guide)
+   add(body,'p','复核　'+c.check)
+   const details=add(body,'details')
+   add(details,'summary','查看英文调度与优先设置')
+   add(details,'pre',c.cue+'\n\n'+JSON.stringify({casebook:{prefer:[r.id]}}))
+   add(details,'small','实际编译会结合本剧说话人、道具和拍次调整。优先设置仍需满足场景条件。')
+  }
+  const foot=add(body,'div')
+  foot.className='end'
+  add(foot,'small',r.source+'　·　'+(!r.has_prompt?'无提示词':r.inspired?'疑似改写词':'上游含提示词'))
+  link(foot,'来源',r.url)
+  if(r.mp4)link(foot,'样片',r.mp4)
+ }
+ el('more').hidden=results.length<=limit
+ for(const b of el('quick').children)b.setAttribute('aria-pressed',String(b.textContent===q.value))
+}
+for(const label of ['双人正反打','谈判','道具交接','多人对峙','微表情','集尾特写','奇幻追逐','口型']){
+ const b=add(el('quick'),'button',label)
+ b.onclick=()=>{q.value=q.value===label?'':label;render()}
+}
+filters.forEach(x=>x.addEventListener('input',()=>render()))
+el('reset').onclick=()=>{filters.forEach(x=>x.value=x===kind?'all':'');render();q.focus()}
+el('more').onclick=()=>{limit+=30;render(false)}
+render()
+</script></body></html>
