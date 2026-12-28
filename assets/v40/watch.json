@@ -1,0 +1,105 @@
+{
+  "episode_sha256": "f880db58320af1b622488e3e2bf95e4a077c1b411aa2c1aa3b5ad369cf4f7c89",
+  "beats": [
+    {
+      "start": 0,
+      "end": 4,
+      "bind": [
+        "A",
+        1
+      ],
+      "kind": "contact",
+      "reverse": false,
+      "verified": true,
+      "source": "script",
+      "basis": "Original watch scene, A1",
+      "shot": "Eli slides the watch across the counter with his right index finger.",
+      "acting": {
+        "trigger": "At the mention of the sender",
+        "eyes": "Check her reaction",
+        "hands": "Ease off the rim",
+        "breath": "Soft exhale",
+        "listener": "Her thumb waits at the edge"
+      }
+    },
+    {
+      "start": 4,
+      "end": 8,
+      "bind": [
+        "A",
+        2
+      ],
+      "kind": "contact",
+      "reverse": false,
+      "verified": true,
+      "source": "script",
+      "basis": "Original watch scene, A2",
+      "shot": "Nora stops the watch with her left thumb.",
+      "acting": {
+        "trigger": "At the scratches",
+        "eyes": "Lock on the hinge",
+        "mouth": "Lips tighten",
+        "breath": "One caught breath",
+        "stress": "dead",
+        "pause": "One beat before speaking"
+      },
+      "exit": {
+        "Nora": {
+          "left": "Watch"
+        }
+      },
+      "causes": {
+        "Nora.left": "Thumb stops the rim."
+      }
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "bind": [
+        "B",
+        1
+      ],
+      "kind": "dialogue",
+      "reverse": true,
+      "verified": true,
+      "source": "script",
+      "basis": "Original watch scene, B1",
+      "shot": "Eli looks screen left at Nora.",
+      "acting": {
+        "listener": "She freezes",
+        "eyes": "Look left",
+        "pace": "Slow down on the final word",
+        "peak": "The question lands softly"
+      }
+    },
+    {
+      "start": 12,
+      "end": 16,
+      "bind": [
+        "B",
+        2
+      ],
+      "kind": "dialogue",
+      "reverse": false,
+      "verified": true,
+      "source": "script",
+      "basis": "Original watch scene, B2",
+      "shot": "The closed watch stays under Nora's left thumb.",
+      "acting": {
+        "hands": "Keep the left thumb planted",
+        "listener": "No answer"
+      }
+    }
+  ],
+  "initial": {
+    "Watch": {
+      "color": "silver",
+      "intact": true,
+      "location": "counter"
+    },
+    "Nora": {
+      "zone": "shop",
+      "left": "ready"
+    }
+  }
+}

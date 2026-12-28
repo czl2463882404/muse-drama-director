@@ -13,7 +13,7 @@
 在技能根目录运行以下命令，输出使用新目录。
 
     python -X utf8 scripts/director.py plan assets/v35/episode.json --out ./rehearsal35
-    python -m pytest tests/test_v35.py -q
+    python -m pytest tests/test_compat35.py -q
 
 打开 rehearsal35/电影分镜.html 展开排练单。逐拍时长减去估计发声和停顿即余量，达到两秒且无音效或留白说明时提示复核。按实际表演调整 end，不自动剪掉反应。沉默拍单独审查。
 

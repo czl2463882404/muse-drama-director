@@ -1,0 +1,4 @@
+# Python 3.11。FFmpeg 与 ffprobe 单独安装。已安装 OpenCV 时保留现有发行包。
+numpy>=1.24,<3
+opencv-python>=4.8,<6
+pytest>=7,<10

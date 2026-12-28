@@ -4,6 +4,19 @@
 
 An independent agent skill for English-language vertical dramas. Adapt a licensed episode or start with an original script. Track character references, wardrobe changes, props, dialogue timing and continuity across shots. The default workflow uses cinematic stills without 3D modeling.
 
+## V4.3 camera direction
+
+Plan a primary move, framing, screen direction, focus and performance beats. Bind the shot plan to actual frame ranges and inspect background motion and focus changes in a local report. Measurements require visual review. See the [camera guide](references/camera43.md) and [action references](references/motion42.md).
+
+Install FFmpeg and ffprobe, then run these commands in a Python 3.11 environment.
+
+```sh
+python -m pip install -r requirements-v4.txt
+python -X utf8 scripts/director40.py plan assets/v43/plan.json --out camera-plan.json
+python -X utf8 scripts/director40.py camera assets/v43/bind.json --out checks.json
+python -X utf8 scripts/director40.py report checks.json --out out/review
+```
+
 ## Try the offline example
 
 Run from the repository root with Python 3.11.

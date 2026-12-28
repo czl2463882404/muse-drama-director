@@ -1,0 +1,7 @@
+{
+  "project": "assets/v40/project.json",
+  "plan": "assets/v43/plan.json",
+  "ranges": [
+    {"id":"watch-demo","bind":["A",1],"first":0,"end":12}
+  ]
+}

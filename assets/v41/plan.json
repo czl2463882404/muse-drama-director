@@ -1,0 +1,147 @@
+{
+  "episode_sha256": "f880db58320af1b622488e3e2bf95e4a077c1b411aa2c1aa3b5ad369cf4f7c89",
+  "beats": [
+    {
+      "start": 0,
+      "end": 4,
+      "bind": [
+        "A",
+        1
+      ],
+      "kind": "contact",
+      "reverse": false,
+      "verified": true,
+      "source": "script",
+      "basis": "Original watch scene, A1",
+      "shot": "Eli slides the watch across the counter with his right index finger.",
+      "acting": {
+        "trigger": "At the mention of the sender",
+        "eyes": "Check her reaction",
+        "hands": "Ease off the rim",
+        "breath": "Soft exhale",
+        "listener": "Her thumb waits at the edge"
+      },
+      "events": [
+        {
+          "contact": true,
+          "id": "push",
+          "actor": "Eli",
+          "target": "Watch",
+          "part": "rim",
+          "side": "near",
+          "result": "slides",
+          "phases": [
+            "prepare",
+            "touch",
+            "force",
+            "release",
+            "settle"
+          ],
+          "beats": {
+            "prepare": "Hover just above the rim",
+            "touch": "Touch the near rim",
+            "force": "Press forward",
+            "reaction": "The watch glides away",
+            "release": "Lift the fingertip",
+            "settle": "The hinge points at Nora"
+          },
+          "followup": true
+        }
+      ],
+      "line": "He said you'd know what to do."
+    },
+    {
+      "start": 4,
+      "end": 8,
+      "bind": [
+        "A",
+        2
+      ],
+      "kind": "contact",
+      "reverse": false,
+      "verified": true,
+      "source": "script",
+      "basis": "Original watch scene, A2",
+      "shot": "Nora stops the watch with her left thumb.",
+      "acting": {
+        "trigger": "At the scratches",
+        "eyes": "Lock on the hinge",
+        "mouth": "Lips tighten",
+        "breath": "One caught breath",
+        "stress": "dead",
+        "pause": "One beat before speaking"
+      },
+      "exit": {
+        "Nora": {
+          "left": "Watch"
+        }
+      },
+      "causes": {
+        "Nora.left": "Thumb stops the rim."
+      },
+      "consequences": [
+        {
+          "target": "Watch",
+          "part": "rim",
+          "side": "near",
+          "result": "slides",
+          "from": "push"
+        }
+      ],
+      "contact_exemption": "The stop is the last beat of the same slide, reviewed with the preceding motion.",
+      "line": "My brother's been dead for years."
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "bind": [
+        "B",
+        1
+      ],
+      "kind": "dialogue",
+      "reverse": true,
+      "verified": true,
+      "source": "script",
+      "basis": "Original watch scene, B1",
+      "shot": "Eli looks screen left at Nora.",
+      "acting": {
+        "listener": "She freezes",
+        "eyes": "Look left",
+        "pace": "Slow down on the final word",
+        "peak": "The question lands softly"
+      },
+      "line": "Then who paid me this morning?"
+    },
+    {
+      "start": 12,
+      "end": 16,
+      "bind": [
+        "B",
+        2
+      ],
+      "kind": "dialogue",
+      "reverse": false,
+      "verified": true,
+      "source": "script",
+      "basis": "Original watch scene, B2",
+      "shot": "The closed watch stays under Nora's left thumb.",
+      "acting": {
+        "hands": "Keep the left thumb planted",
+        "listener": "No answer"
+      },
+      "line": ""
+    }
+  ],
+  "initial": {
+    "Watch": {
+      "color": "silver",
+      "intact": true,
+      "location": "counter"
+    },
+    "Nora": {
+      "zone": "shop",
+      "left": "ready"
+    }
+  },
+  "version": "4.1"
+}

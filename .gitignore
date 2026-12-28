@@ -16,3 +16,4 @@ logs/
 *.srt
 *.ass
 .DS_Store
+!assets/v32/暗针-第01集.mp4

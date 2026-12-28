@@ -160,9 +160,9 @@ def compile_clip(plan, clip, root, current=None):
     start = shot_start = 0
     for i, beat in enumerate(beats):
         loc = f"{cid} 第{i+1}拍"
-        fields(beat, "end shot camera cut frame speaker line delivery voice offscreen fx vfx light depth changes post "
+        fields(beat, "end shot camera opening_camera cut frame speaker line delivery voice offscreen fx vfx light depth changes post "
                      "zh pause wpm accent focus craft uses learns forgets preserves cue_ids line_reason show_parts still visible_refs acting hold_reason", loc)
-        optional(beat,"acting hold_reason",loc)
+        optional(beat,"acting hold_reason opening_camera",loc)
         if "acting" in beat:
             require(english, "acting 仅用于英文工程")
             en_prompt.assert_english(beat["acting"],loc)

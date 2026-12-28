@@ -25,7 +25,7 @@ def frame_recipe(plan, clip, beat, current):
         pictured.append(key)
     pose = words(beat.get("still",beat.get("shot")), "首帧构图")
     craft = beat.get("craft", {})
-    framing = beat.get("camera") or craft.get("move",{}).get("start","")
+    framing = beat.get("opening_camera") or beat.get("camera") or craft.get("move",{}).get("start","")
     instructions = [
         "Create a single full-bleed cinematic still at the opening instant of the shot.",
         "No panel grid, captions, labels or visible typography.",

@@ -96,7 +96,9 @@ def export(plan, clips, root, target, report=None):
         if image.get("directed_image"):
             image["request_file"] = f"image.{index:03d}.muse.txt"
             (target / image["request_file"]).write_text(image["request"], encoding="utf-8")
-    manifest = dict(title=plan["title"], images=designs, videos=clips)
+    from world40 import rehearsal
+    manifest = dict(title=plan["title"], images=designs, videos=clips,
+                    direction40=rehearsal(clips,target))
     if plan.get("locale","").startswith("en") or plan.get("language")=="en":
         import rehearsal35
         manifest["rehearsal"]=rehearsal35.export(plan, clips, target)

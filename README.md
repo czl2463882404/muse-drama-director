@@ -4,6 +4,23 @@
 
 把一集中文短剧改编成英语竖屏短剧，或从原创剧本开始。用同一份工程管理对白、表演、定妆、道具状态、电影分镜和逐段生成指令。默认先出分镜，不建模。实际生成需要另装 Super Muse 并明确开拍。
 
+## V4.3 摄影指导
+
+[下载可安装版](https://github.com/czl2463882404/muse-drama-director/releases/latest) · [摄影排练与实测](references/camera43.md) · [动作参照](references/motion42.md) · [接触与后果](references/action41.md) · [整集验收](references/production40.md)
+
+每拍设计一种主要运镜，写清起止构图、方向、焦点、表演节拍和参考图。按实际剪辑帧核对画面运动、转焦与跨镜连续性，直接从报告跳转到证据帧。沿用原驱动，默认离线。安装后在仓库根目录可完成下列示例，需 Python 3.11、FFmpeg 与 ffprobe。
+
+```sh
+python -m pip install -r requirements-v4.txt
+python -X utf8 scripts/director40.py plan assets/v43/plan.json --out camera-plan.json
+python -X utf8 scripts/director40.py compile assets/v43/plan.json --episode assets/v35/episode.json --out assets/v35/staged43.json
+python -X utf8 scripts/director.py plan assets/v35/staged43.json --out out/camera
+python -X utf8 scripts/director40.py camera assets/v43/bind.json --out checks.json
+python -X utf8 scripts/director40.py report checks.json --out out/review
+```
+
+文字测试片只检查离线流程。程序用背景纹理估计画面变化，近景遮挡、切点和转焦需复核。人体、手和面部模型可选，权重另备。旧版示例如下。
+
 ## 三分钟试跑
 
 需要 Python 3.11。把仓库放在智能体的技能目录下，目录名保留 `muse-drama-director`。也可直接从命令行运行。
@@ -41,7 +58,7 @@ python -X utf8 scripts/director.py image assets/v35/episode.json Nora --check --
 
 ## 验证和边界
 
-- 安装 FFmpeg、FFprobe 并加入 PATH。运行 `python -m pip install pytest` 和 `python -m pytest tests -q`。可选转写和拆镜工具见[调研与依赖](references/github32.md)。
+- 安装 FFmpeg、FFprobe 并加入 PATH。运行 `python -m pip install -r requirements-v4.txt` 和 `python -m pytest tests -q`。可选转写和拆镜工具见[调研与依赖](references/github32.md)。
 - [逐拍复核与精剪](references/continuity34.md)可检查文件、事件和剪辑范围。表演、道具外形、声线与口型仍需复核。后期放大不改变生成原片规格。
 - [案例库](references/casebook33.md)只用于检索和导演手法参考。外部链接内容不随本项目授权。
 
