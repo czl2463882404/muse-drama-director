@@ -14,6 +14,10 @@ ROLES = {"character": "Character design", "face": "Facial performance",
          "frame": "Composition"}
 
 
+def modern(plan):
+    return plan.get("production", {}).get("compiler") == "4.4"
+
+
 def english(plan):
     language = plan.get("language")
     locale = plan.get("locale", language or "zh")
@@ -47,6 +51,18 @@ def image_request(plan, asset, tags, name):
     lines = [f"Use the built-in Muse channel and Muse Image 2 to deliver one {ratio} image.",
              "Use only the attached references." if tags else "Create a new image from text.",
              style, plan.get("look")]
+    if modern(plan):
+        lines = [lines[0], style, plan.get("look")]
+        for label, tag in tags.items():
+            ref = plan["assets"][label]
+            purpose = asset.get("purpose", {}).get(label) or ref.get("desc")
+            if label == asset.get("outfit_for"):
+                lines.append(prose([f"{tag} for {label}'s face and build only",
+                                    ref.get("anchors"), asset.get("purpose", {}).get(label)]))
+            else:
+                lines.append(reference(ref.get("outfit_for", label), tag, ref, purpose))
+        lines.extend([asset["draw"], asset.get("anchors")])
+        return assert_english(prose(lines, "\n"), f"图片 {name}")
     for label, tag in tags.items():
         role = ROLES[plan["assets"][label]["role"]]
         purpose = asset.get("purpose", {}).get(label, "")
@@ -55,7 +71,7 @@ def image_request(plan, asset, tags, name):
     return assert_english("\n".join(filter(None, lines)).strip(), f"图片 {name}")
 
 
-def dialogue(beat, voices, tags, locale):
+def dialogue(beat, voices, tags, locale, compact=False):
     speaker = beat["speaker"]
     voice = f"with the voice from {tags[voices[speaker]]}" if speaker in voices else ""
     accent = beat.get("accent") or ("" if voice else ACCENTS.get(locale, ""))
@@ -63,6 +79,9 @@ def dialogue(beat, voices, tags, locale):
     cues = ", ".join(filter(None, [voice, accent, beat.get("delivery"), pause]))
     off = "Keep all visible mouths closed. Off screen, " if beat.get("offscreen") else ""
     delivery = f" ({cues})" if cues else ""
+    if compact:
+        where = " off camera" if beat.get("offscreen") else ""
+        return f'{speaker}{where}{delivery}: "{beat["line"]}"'
     return f'{off}{speaker}{delivery} says in English, "{beat["line"]}"'
 
 
@@ -88,6 +107,8 @@ def render(plan, clip, mode, refs, tags, voices, design, times):
         segment = next(s for s in segments if s["clip"] == clip["id"])
         require(segment.get("video_ref") is bool(clip.get("source")), f"{clip['id']} 转绘视频附件不符")
         lines.append(words(segment.get("inherit"), f"{clip['id']}.inherit"))
+    if modern(plan):
+        return direct_video(plan, clip, mode, refs, tags, voices, design, times, lines)
     for name in refs:
         visual = clip.get("wardrobe",{}).get(name,name)
         asset = plan["assets"][visual]
@@ -123,3 +144,138 @@ def video_request(ratio, duration, mode, files, body):
     if files:
         parts.append("Use only this request's attachments.")
     return assert_english(" ".join(parts) + "\n" + body)
+
+
+def prose(parts, sep=" "):
+    """只合并同一语境中重复的说明。不同拍、台词、数字和标记不改写。"""
+    out = {}
+    for part in filter(None, parts):
+        part = part.strip()
+        if part:
+            out.setdefault(part.rstrip(".").casefold(), part if part[-1] in '.!?"' else part + ".")
+    return sep.join(out.values())
+
+
+def reference(name, tag, asset, purpose):
+    role = {"character": "identity and wardrobe", "face": "facial detail",
+            "prop": "prop detail", "place": "set geometry", "style": "look only",
+            "frame": "composition"}[asset["role"]]
+    source = f"{tag} for {name} ({role})" if tag else name
+    detail = prose([purpose, asset.get("anchors")])
+    return f"{source}: {detail}" if detail else source
+
+
+def camera_for(beat):
+    if beat.get("craft",{}).get("move"):
+        return ""
+    # 只为未指定机位的交互设一个观察点，不替人物增加剧情。
+    text = " ".join([beat["shot"], *beat["interaction"].values()])
+    if re.search(r"\b(?:camera|shot|close[- ]?up|macro|pan|track|dolly|orbit|wide|insert)\b", text, re.I):
+        return ""
+    if re.search(r"\b(?:finger|thumb|knuckle|clasp|latch|rim|cuff)\w*\b", text, re.I):
+        return "Tight side view, both sides of the contact in the same focal plane"
+    return "Steady three-quarter wide, with room for the weight shift and recovery"
+
+
+def direct_video(plan, clip, mode, refs, tags, voices, design, times, lines):
+    if mode == "motion":
+        lines[0] = "Use @Video1 for motion timing only. Take appearance and location from the shot references."
+    for name in refs:
+        visual = clip.get("wardrobe", {}).get(name, name)
+        a = plan["assets"][visual]
+        lines.append(reference(name, tags.get(visual), a, a.get("desc")))
+    lines.extend(design["opening"])
+    result = [prose(lines, "\n")]
+    beats = clip["beats"]
+    timed = any(b.get("cut") for b in beats) or (
+        len(beats) > 1 and any("interaction" in b or b.get("fx") for b in beats))
+    for i, (b, card, (start, end)) in enumerate(zip(beats, design["beats"], times)):
+        parts = ["Cut." if b.get("cut") else ""]
+        if b.get("frame"):
+            tag = tags[b["frame"]]
+            parts.append(f"Open on {tag}" if not i or b.get("cut") else
+                         f"Match {tag} at {start:g}s")
+        parts.extend([card["carry"], b.get("camera") if mode != "previs" else None, b["shot"]])
+        event = b.get("interaction", {})
+        parts.extend([event.get("trigger"), event.get("response"), event.get("exit"),
+                      card["prompt"], b.get("acting")])
+        if "line" in b:
+            parts.append(dialogue(b, voices, tags, plan.get("locale", "en-US"), compact=True))
+        if b.get("fx") != clip.get("sound"):
+            parts.append(b.get("fx"))
+        prefix = f"{start:g}-{end:g}s  " if timed else ""
+        result.append(prefix + prose(parts))
+    if clip.get("end_frame"):
+        result.append(f"Land on {tags[clip['end_frame']]}.")
+    if clip.get("copy_audio"):
+        result.append(f"Copy the audio from {tags[clip['copy_audio']]} as is.")
+    elif clip.get("sound"):
+        result.append(prose([clip["sound"]]))
+    return assert_english("\n".join(filter(None, result)), clip["id"])
+
+
+def review(clip, warnings):
+    """逐镜检查明显矛盾。台词和排除项不参与机位判断。"""
+    beats = clip["beats"]
+    has_line = any("line" in b for b in beats)
+    if clip.get("copy_audio"):
+        require(not (has_line or clip.get("sound") or any(b.get("fx") for b in beats)),
+                "复制原声与重新指定对白或拟音冲突")
+    if has_line:
+        require(not re.search(r"\b(no (?:dialogue|speech|voices)|silent throughout)\b",
+                              clip.get("sound", ""), re.I), "对白与静音冲突")
+    shots = []
+    for b in beats:
+        if not shots or b.get("cut"):
+            shots.append([])
+        craft = b.get("craft", {})
+        move = craft.get("move", {})
+        shots[-1].extend([b.get("camera", ""), b["shot"], b.get("acting",""),
+                          craft.get("lens",""), move.get("travel",""),
+                          *b.get("interaction", {}).values()])
+    for shot in shots:
+        raw = " ".join(shot)
+        s = re.sub(r"\b(?:avoid|never|without|no|do not)\b[^.!?\n]*", "", raw.lower())
+        locked = re.search(r"\b(?:(?:fixed|static) (?:\d+mm |low |high |eye.level |waist.high )*(?:camera|shot|angle|tripod|frame|side|three|overhead|wide|medium|close|profile|insert|two.shot|view)|locked[- ]off|lock the camera|camera (?:stays |is )?locked)\b", s)
+        move = re.search(r"\b(?:orbit\w*|whip pan|dutch tilt|dolly (?:in|out|back)|push[- ]in|pushes in|crane shot|camera (?:rolls?|moves?|pans?|circles?)|tracking shot)\b", s)
+        require(not (locked and move), "同一镜机位冲突，选择固定或移动，在切点后另设机位")
+        require(len(shots)==1 or not re.search(r"\b(?:one continuous (?:take|shot)|unbroken shot)\b",s)
+                and not re.search(r"\bno cuts\b",raw,re.I), "分镜切点与一镜到底冲突")
+        if re.search(r"shatter|smash",s) and re.search(r"\b(?:kick|shove|punch)\w*",s):
+            warnings.append("破碎和二次接触同镜，先看主镜，必要时只补物件或反应")
+
+
+
+# 仅进入导演审阅，不给模型发送故障标签、文件路径和历史失败稿。
+FIXES = {
+    "grip": ("shot interaction camera", "把握手改为非对称接触，标明哪只手想抽回、谁先松开。"),
+    "drift": ("refs wardrobe frame shot camera", "缩短遮脸跨度，只用一个身份源，重新核对可见侧。"),
+    "slow": ("end shot interaction acting", "从已经承重的姿势起拍，把等待让给落地或下一威胁。"),
+    "space": ("shot camera frame start", "重建地标和左右关系，回到轴线同侧。"),
+    "prop": ("shot interaction refs frame", "标明持有者、离手方向和最终落点，检查下一镜。"),
+    "overlap": ("shot interaction camera", "错开轮廓，缩到一个接触面，切走第二次交互。"),
+    "ignored": ("shot camera acting sound interaction refs", "删去次要动作和重复约束，保留唯一的可见变化。"),
+    "sound": ("sound fx delivery offscreen", "明确声源和触发点，先试听原声再决定是否补录。"),
+}
+
+
+def compare_take(item, root):
+    from fieldspec import fields, load_plan, local_path
+    rev = item["clip"]["revision"]
+    fields(rev, "manifest issue evidence", "revision")
+    words(rev.get("evidence"), "回片时码和现象")
+    issue = rev.get("issue")
+    require(issue in FIXES, "未知回片问题")
+    keys, advice = FIXES[issue]
+    old = load_plan(root / local_path(rev.get("manifest"), "上一稿 manifest"))
+    prev = next((v for v in old["videos"] if v["id"] == item["id"]), None)
+    require(prev, "上一稿缺少同编号镜头")
+    def values(clip, key):
+        return [clip.get(key), *(b.get(key) for b in clip["beats"])]
+    changed = [key for key in keys.split()
+               if values(item["clip"], key) != values(prev["clip"], key)]
+    def norm(text):
+        return re.sub(r"[\W_]+", "", text.casefold())
+    require(changed and norm(item["request"]) != norm(prev["request"]),
+            "未针对回片修改实际提示词。" + advice)
+    item["warnings"].append("待复拍核实：" + rev["evidence"] + " 已调整 " + ", ".join(changed) + "。" + advice)

@@ -226,6 +226,8 @@ def direct(plan, clip, refs, current, times, notes, english=False):
             carry_in = separator.join(sentence(v, english) for v in pending.values())
             labels.append(["接上镜", carry_in])
             pending.clear()
+        for key, value in beat.get("interaction", {}).items():
+            labels.append([{"trigger":"触发","response":"反馈","exit":"落点"}[key], value])
         repeated = continuity.focus(beat, visible, tracks, next_state, where, labels, english)
         carry_in = separator.join(filter(None, (carry_in, repeated)))
         continuity.performance(beat, where, labels, extra, uses_previs)

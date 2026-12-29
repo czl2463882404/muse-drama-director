@@ -3,9 +3,9 @@ import json
 import re
 from html import escape
 
-from casebook import LABELS, methods, tags, search, library, url
+from casebook import LABELS, methods, tags, library, url
 from fieldspec import require, fields, names
-from en_prompt import assert_english
+from en_prompt import assert_english, modern
 from speech import estimate
 
 
@@ -27,6 +27,8 @@ def options(plan, clip):
         for item in names(config[key],"casebook."+key):
             require(item in methods(),"未知精选案例 "+item)
     require(not set(config["prefer"]).intersection(config["exclude"]),"案例不能同时优先和排除")
+    if modern(plan) and config["mode"] == "auto":
+        config["mode"] = "suggest"
     return config
 
 
@@ -36,7 +38,7 @@ def signals(plan,clip):
     for b in beats:
         craft=b.get("craft",{})
         text=" ".join([b.get("shot",""),b.get("camera",""),b.get("line",""),
-                       craft.get("action",""),craft.get("listen",""),craft.get("turn","")])
+                       *b.get("interaction",{}).values(), b.get("acting",""), craft.get("action",""),craft.get("listen",""),craft.get("turn","")])
         hit=tags(text)
         if "line" in b:
             hit.add("dialogue")
@@ -55,6 +57,38 @@ def signals(plan,clip):
     return per,context
 
 
+def action_note(clip):
+    """交互与普通交接分开，案例证据不足时用本地编写方法。"""
+    from camera43 import fight_methods
+    action = " ".join([clip.get("goal",""), *(b["shot"]+" "+" ".join(
+        b.get("interaction",{}).values()) for b in clip["beats"])])
+    def has(pattern):
+        return re.search(pattern,action,re.I)
+    interactive = any("interaction" in b for b in clip["beats"])
+    if has(r"抓指|抓手指|扭指") or (has(r"\b(?:index finger|pointing index|finger)\b") and
+            has(r"\b(?:grips?|tugs?|traps?|pins?|seizes?|yanks?|wrenches?|grabs?)\b")):
+        return "局部抵抗。分清两只手的来向，保留掌间空隙，抽回时才让袖口或链条绷紧。"
+    if has(r"拦肩|搭肩|(?:palm|hand).{0,40}on .{0,26}shoulder"):
+        return "搭肩。用衣褶确认受力，让承重步收完，留出听者低头或撤手的切点。"
+    if interactive and has(r"\b(?:rim|handle)\b") and has(r"\b(?:lift|load|weight)\w*\b"):
+        return "拿取。让接触点先稳定，再用物件离开支撑面与肘部变化交代重量。"
+    guides = {m["key"]:m for m in fight_methods()}
+    # 结果优先于名词。例如空手落地时地上的棍子不是下一次夺棍。
+    for pattern, key in (
+        (r"群战|围攻|second attacker|next fighter","ensemble"),
+        (r"失衡|退墙|倒地|knees give|falls? back|drops? to the (?:floor|carpet)","weight"),
+        (r"撞柱|碎裂|\b(?:shatter\w*|breakaway)\b","breakaway"),
+        (r"夺棍|脱手|\bdisarm\w*\b","release"),
+        (r"挥空|反制|slips? low|ducks? under","evade"),
+        (r"转向|借势|\blunge\w*\b","redirect"),
+    ):
+        if has(pattern) and (interactive or has(r"群战|围攻|打斗|打戏|fight|combat")):
+            return guides[key]["label"]+"。"+guides[key]["guide"]
+    if has(r"打斗|打戏|夺棍|挥空|\b(?:combat|fight|punch|kick|baton|shove|grapple|parr(?:y|ie)|stagger)\w*\b"):
+        return "交锋。用同轴主镜交代距离和支撑，反应从接触或落空开始。"
+    return ""
+
+
 def rank(plan,clip,times,config):
     per,context=signals(plan,clip)
     beats=clip["beats"]
@@ -67,10 +101,23 @@ def rank(plan,clip,times,config):
     spare=[right-left-(estimate(b)["seconds"] if "line" in b else 0)
            for b,(left,right) in zip(beats,times)]
     candidates=[]
+    curated = {r["id"]: r for r in library()["records"] if r["id"] in methods()} if modern(plan) else {}
     for key,card in methods().items():
         if key in config["exclude"] or config["sampled_only"] and card["evidence"]!="sampled":
             continue
         kind=card["method"]
+        if modern(plan):
+            meta = curated.get(key)
+            if not meta or "Muse Video 2" not in meta["model"] or not meta["has_prompt"]:
+                continue
+            if "fantasy" in card["tags"] and "fantasy" not in all_hits:
+                continue
+            if kind in {"dialogue","negotiation","contact","reaction","voices"} and len(actors)<2:
+                continue
+            if kind == "contact" and "crowd" not in all_hits and not any("interaction" in b for b in beats):
+                continue
+            if kind in {"closeup","speech"} and len(speakers)>1:
+                continue
         pool=[]
         for i,(b,found) in enumerate(zip(beats,per)):
             line="line" in b
@@ -136,6 +183,12 @@ def rank(plan,clip,times,config):
             elif kind=="task" and "task" in visible and face and not b.get("cut"):
                 weight=8
                 reason="劳动动作与对白共处一镜"
+            if modern(plan) and kind == "reaction" and "conflict" in all_hits and "reaction" in found and not line:
+                weight, reason = 1, "冲突之后留给听者的无声反应"
+            if weight and modern(plan):
+                matched = sorted(set(card["tags"]) & all_hits)
+                pool.append((len(matched), i, matched, reason))
+                continue
             if weight:
                 if craft.get("action") or craft.get("listen"):
                     weight-=4
@@ -151,6 +204,14 @@ def rank(plan,clip,times,config):
              signals=[LABELS[x] for x in matched],reason=reason,evidence=card["evidence"],
              scope=card["scope"],source=card["original"] or card["source"],
              guide=card["guide"],check=card["check"]))
+    if modern(plan):
+        def fit(row):
+            meta = curated[row["id"]]
+            return (row["id"] not in config["prefer"], meta["ratio"] != plan["ratio"],
+                    row["evidence"] != "sampled", -len(row["signals"]), row["beat"])
+        for row in candidates:
+            row.pop("score")
+        return sorted(candidates, key=fit), all_hits
     return sorted(candidates,key=lambda x:(-x["score"],x["id"])),all_hits
 
 
@@ -186,10 +247,16 @@ def direct(plan,clip,design,times):
     config=options(plan,clip)
     if config["mode"]=="off":
         return
-    candidates,hit=rank(plan,clip,times,config)
+    action = action_note(clip) if modern(plan) else ""
+    if action:
+        per, context = signals(plan,clip)
+        candidates, hit = [], set.union(context,*per)
+    else:
+        candidates,hit=rank(plan,clip,times,config)
     mode=clip.get("mode","new")
     blocked=mode in ("motion","edit","previs") or bool(clip.get("copy_audio"))
-    why="无足够匹配证据，保留原分镜"
+    note = action if not config["sampled_only"] else ""
+    why = "本地导演方法 · " + note if note else "无足够匹配证据，保留原分镜"
     chosen=candidates[0] if candidates else None
     applied=False
     cue=""
@@ -214,22 +281,9 @@ def direct(plan,clip,design,times):
             card["labels"].append(["导演手法",cue])
             applied=True
             why="已写入本拍英文请求"
-    query=" ".join(sorted(hit & LABELS.keys()))
-    # 仅用于导演翻查的外部索引，绝不把外部标题或提示词写入模型请求。
-    related=[]
-    if query and not config["sampled_only"]:
-        for item in search(query,paired=True,limit=25):
-            if item["id"] in methods():
-                continue
-            if not set(item["matched"]).intersection({"handoff","reaction","negotiation","reverse","task","combat","fantasy","reveal","dialogue","continuation","monologue","discovery"}):
-                continue
-            if len(item["matched"])<2:
-                continue
-            related.append({k:item[k] for k in ("id","title","url","ratio","matched","inspired")})
-        related.sort(key=lambda r:(r["ratio"]!=plan["ratio"],r["inspired"],-len(r["matched"])))
-        related=related[:3]
+    # 目录搜索留给 casebook.py，编译期间不按标题扩展未审核素材。
     design["casebook"]=dict(mode=config["mode"],ratio=plan["ratio"],signals=[LABELS[k] for k in sorted(hit & LABELS.keys())],
-        selected=chosen,recommendations=candidates[1:3],related=related,applied=applied,
+        selected=chosen,recommendations=candidates[1:3],related=[],applied=applied,
         cue=cue,status=why,unmatched_preferences=[k for k in config["prefer"] if k not in {r["id"] for r in candidates}])
 
 
@@ -294,19 +348,14 @@ def export(folder,clips):
     if not data:
         return
     (folder/"cases.json").write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf8")
-    lines=["# 导演案例 · V3.4","",f'索引日期 {data["snapshot"]}　共 {len(data["matches"])} 段，{data["applied"]} 段采用英文调度。',"",
+    lines=["# 导演案例","",f'索引日期 {data["snapshot"]}　共 {len(data["matches"])} 段，{data["applied"]} 段采用英文调度。',"",
            "相似案例只供参考。案例情节、台词、视频和原演员均未导入。"]
     for m in data["matches"]:
         lines+=["",f'## {m["clip"]}　{m["status"]}',""]
         for r in ([m["selected"]] if m["selected"] else [])+m["recommendations"]:
-            lines.append(f'- 第 {r["beat"]} 拍 · [{r["label"]}]({r["source"]}) · {r["scope"]} · {r["reason"]}。{r["check"]}')
+            lines.append(f'- 第 {r["beat"]} 拍 · [{r["label"]}]({r["source"]}) · {r["scope"]} · {r["reason"]}。{r["guide"]} {r["check"]}')
         if m["cue"]:
             lines+=["","英文调度候选", "", m["cue"]]
-        if m["related"]:
-            lines+=["","索引候选（尚未审核，不进入请求）",""]
-            for other in m["related"]:
-                labels="、".join(LABELS[t] for t in other["matched"])
-                lines.append(f'- {other["id"]}　{labels}　{other["ratio"] or "画幅待核"}')
         if m["unmatched_preferences"]:
             lines+=["","不符合本段条件的优先项　"+"、".join(m["unmatched_preferences"])]
     if data["seams"]:
@@ -314,4 +363,3 @@ def export(folder,clips):
         for item in data["seams"]:
             lines.append(f'- {item["left"]} → {item["right"]}　'+"。".join(item["checks"]))
     (folder/"导演案例.md").write_text("\n".join(lines)+"\n",encoding="utf8")
-

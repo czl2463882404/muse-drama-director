@@ -96,10 +96,12 @@ def export(plan, clips, root, target, report=None):
         if image.get("directed_image"):
             image["request_file"] = f"image.{index:03d}.muse.txt"
             (target / image["request_file"]).write_text(image["request"], encoding="utf-8")
-    from world40 import rehearsal
-    manifest = dict(title=plan["title"], images=designs, videos=clips,
-                    direction40=rehearsal(clips,target))
-    if plan.get("locale","").startswith("en") or plan.get("language")=="en":
+    from en_prompt import modern
+    manifest = dict(title=plan["title"], images=designs, videos=clips)
+    if not modern(plan):
+        from world40 import rehearsal
+        manifest["direction40"] = rehearsal(clips,target)
+    if not modern(plan) and (plan.get("locale","").startswith("en") or plan.get("language")=="en"):
         import rehearsal35
         manifest["rehearsal"]=rehearsal35.export(plan, clips, target)
     if plan.get("production",{}).get("storyboards")=="auto":

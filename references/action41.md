@@ -19,7 +19,7 @@
     python -X utf8 scripts/director40.py compile assets/v41/plan.json --episode assets/v35/episode.json --out assets/v35/staged41.json
     python -X utf8 scripts/director.py plan assets/v35/staged41.json --out Ready41
 
-新剧用 draft 生成自己的 pending41.json，助手按拍填写。表中的原文、对白、拍号以及原稿哈希必须与剧本一致。表演、动作、声音要求写英文，复核说明可写中文。compile 将六步动作描述写入对应拍的 acting，并交给原编译器。V4.1 版表中 kind 为 contact、fight 或被关键词识别到接触的拍，必须填写事件。确有误判或上一拍已包括完整的同一动作时，用 contact_exemption 写明原因。程序不会猜测所有自然语言用法，漏识别时由导演显式补 kind 和事件。旧的极简事件需补证据后再用新审阅表编译，既有正式工程仍可走旧入口。
+仅在主动选择 V4.1 逐拍复核时用 draft 生成自己的 pending41.json，助手按拍填写。表中的原文、对白、拍号以及原稿哈希必须与剧本一致。表演、动作、声音要求写英文，复核说明可写中文。compile 将六步动作描述写入对应拍的 acting，并交给原编译器。V4.1 版表中 kind 为 contact、fight 或被关键词识别到接触的拍，必须填写事件。确有误判或上一拍已包括完整的同一动作时，用 contact_exemption 写明原因。程序不会猜测所有自然语言用法，漏识别时由导演显式补 kind 和事件。旧的极简事件需补证据后再用新审阅表编译，既有正式工程仍可走旧入口。
 
 ## 事件格式
 

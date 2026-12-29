@@ -29,7 +29,7 @@ source.json 逐镜保留首、中、尾帧、自动推断、原字幕 original_s
 - beats 用全片起止秒，bind 按原片段 ID 和从 1 开始的拍号。每拍独立写 shot、acting、blocking、sound。后三项送模型的值使用可听、可见的英文，中文复核放 basis。原稿中的 line 是唯一对白正文。已有 voice 时不重复定义音色。
 - kind 可选 dialogue、reverse、move、contact、fight。省略时按动作词初筛，显式优先。上限依次为 30、12、12、8、7 秒。普通运动通常 5–12 秒，稳定对白通常 10–30 秒。相邻同 unit 或上一拍 hold 为 true 时禁止切开。reverse、new_scene 开新段。冲突时修改动作设计。单组超推荐长度待复核，超过 30 秒阻断。自动规划以请求数、短于 4 秒的余量和前段利用率依次排序。handle 是需另拍的尾部余量，不得靠复制画面填补。
 - 默认 reflow 为 false，仍按旧稿出请求，另给分段单。确认分段后，对无既有绑定的独立新拍可设 true 自动重组，每段重新编号。设置 continue_action 时按同场同装动作接片。已绑定实帧、沿用剪辑编号或一对一改编工程跟随分段单调整 draft 后运行原 prepare.py finish，再重新生成审阅表。禁止改写旧任务 ID、悄悄拆开旧请求或继续使用失效的审批。
-- 仍保留 [首帧](stills341.md)、[接片](production35.md) 与 [案例库](casebook33.md)。每次 director.py plan 导出增加 director40.json，含原片段内的分段建议和逐项检查。该文件是附表，和 draft 生成的表用途不同。
+- 仍保留 [首帧](stills341.md)、[接片](production35.md) 与 [案例库](casebook33.md)。旧工程的 director.py plan 导出增加 director40.json，含原片段内的分段建议和逐项检查。该文件是附表，和 draft 生成的表用途不同。
 
 ## 状态与动作
 

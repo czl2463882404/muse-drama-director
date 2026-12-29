@@ -1,0 +1,81 @@
+{
+  "title": "Night Shift",
+  "production": {"compiler": "4.4"},
+  "look": "Live-action. Warm desk lamp against blue dawn through rain-streaked glass.",
+  "assets": {
+    "June": {
+      "role": "character",
+      "path": "media/June.png",
+      "desc": "A radio host in her forties with a copper bob and a navy sweater.",
+      "anchors": "A single silver cuff on her left ear.",
+      "draw": "Casting portrait of an American radio host in her forties, blunt copper bob, navy wool sweater. Three-quarter view from her left, natural freckles, neutral background."
+    },
+    "Ben": {"role": "character", "desc": "The caller, heard only through the studio monitor."},
+    "Studio": {
+      "role": "place",
+      "path": "media/Studio.png",
+      "desc": "Small radio booth. Red fader below the microphone, window on the left.",
+      "draw": "Empty radio booth at dawn. One microphone above a console with a red fader, rain on the left window. Eye level from the guest chair."
+    }
+  },
+  "clips": [
+    {
+      "id": "OnAir",
+      "goal": "她本想挂断，听到熟悉的称呼，决定让对方继续说。",
+      "refs": ["June", "Ben", "Studio"],
+      "beats": [
+        {
+          "end": 5,
+          "still": "June in left profile, fingertips poised above the red fader. The mic is clear of her lips.",
+          "visible_refs": ["June","Studio"],
+          "opening_camera": "Medium profile, eyes and console in frame.",
+          "camera": "A level 50mm profile. Ease closer only as she reaches for the fader.",
+          "shot": "June checks the clock past the mic and reaches down without looking.",
+          "speaker": "June",
+          "line": "You're my last call tonight. Make it quick.",
+          "delivery": "polite on autopilot"
+        },
+        {
+          "end": 10,
+          "shot": "Her fingertips stop at the sound of her old nickname.",
+          "speaker": "Ben",
+          "line": "Hey, Junebug. Is that porch light still on?",
+          "offscreen": true,
+          "delivery": "thin monitor sound, a catch before the question"
+        },
+        {
+          "end": 17,
+          "shot": "June takes her hand off the fader. Her mouth almost forms a smile. She leans back into the mic.",
+          "speaker": "June",
+          "line": "Take your time.",
+          "delivery": "quiet, letting the last word soften"
+        }
+      ],
+      "sound": "Rain on glass under the voices. Keep the line open in the silence."
+    },
+    {
+      "id": "Latch",
+      "goal": "插叙。通过旧箱扣的阻力揭示照片，避免无缘无故弹开。",
+      "refs": [],
+      "beats": [
+        {
+          "end": 1.5,
+          "still": "Overhead detail. Closed green tin on an oak table. A thumb rests below the dull brass latch, another hand steadies the lid.",
+          "camera": "Static 65mm overhead detail.",
+          "shot": "The thumb presses up. The lid resists.",
+          "fx": "Metal strains softly."
+        },
+        {
+          "end": 5,
+          "shot": "The other hand presses the lid down to unload the catch.",
+          "interaction": {
+            "trigger": "The latch slips free under the thumb.",
+            "response": "The lid springs a finger's width against the waiting palm.",
+            "exit": "She lifts it just far enough to expose a faded photograph of a lit porch."
+          },
+          "fx": "One click on release. A hinge squeaks as the lid lifts."
+        }
+      ]
+    }
+  ]
+}

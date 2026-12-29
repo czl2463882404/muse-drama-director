@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import re
 
-from en_prompt import assert_english, english
+from en_prompt import assert_english, english, modern
 from fieldspec import require, names, words, lookup, load_plan
 
 
@@ -23,6 +23,8 @@ def frame_recipe(plan, clip, beat, current):
             key = actors[key]
             lookup(assets, key, {"character"}, "换装")
         pictured.append(key)
+    if modern(plan):
+        require("still" in beat, f"{clip['id']} 自动首帧需独立的 still，写动作前的静态构图，或绑定已有 frame")
     pose = words(beat.get("still",beat.get("shot")), "首帧构图")
     craft = beat.get("craft", {})
     framing = beat.get("opening_camera") or beat.get("camera") or craft.get("move",{}).get("start","")
@@ -34,6 +36,10 @@ def frame_recipe(plan, clip, beat, current):
          "Freeze the starting pose of this action before its result is visible: ") + pose,
         framing, craft.get("lens",""), beat.get("depth",""),
     ]
+    if modern(plan):
+        # 视频运镜和结果不应进入图片。景深、光线、初始焦点可显式给出。
+        instructions = ["Single full-bleed film still, before movement. No captions or panels.",
+                        pose, beat.get("opening_camera"), craft.get("lens"), beat.get("depth")]
     for key, state in beat.get("focus",{}).items():
         require(key in current and current[key]==state, f"{clip['id']} {key} 首帧版本与当前状态不一致")
         track=plan["states"][key]
@@ -52,7 +58,7 @@ def frame_recipe(plan, clip, beat, current):
         if item.get("path"):
             purpose[key] = desc or "Preserve the visible design, proportions and distinguishing details."
         elif desc:
-            instructions.append(f"{key}. {desc}")
+            instructions.append(f"{key}: {desc}" if modern(plan) else f"{key}. {desc}")
     if beat.get("offscreen"):
         instructions.append("Keep the off-camera speaker outside the frame.")
     text=assert_english(" ".join(words(x,"电影首帧") for x in instructions if x),"电影首帧")
@@ -89,7 +95,7 @@ def expand(plan, root, initial):
                 require(set(names(beat["visible_refs"],"visible_refs"))<=set(clip.get("refs",[])),
                         "visible_refs 只能选择本段 refs")
             continue_frame=index==1 and clip.get("join")=="action"
-            if (not continue_frame and clip.get("mode","new")=="new" and (index==1 or beat.get("cut"))
+            if (not continue_frame and clip.get("mode","new")=="new" and (index==1 or (beat.get("cut") and (not modern(plan) or beat.get("still"))))
                     and "frame" not in beat):
                 name=f"Still_{cid}_{index:02d}"
                 path=folder/(name+".png")

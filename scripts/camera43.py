@@ -1,5 +1,6 @@
 """V4.3 摄影排练。单镜内只安排一项主运镜。"""
 import re
+from pathlib import Path
 from functools import lru_cache
 from fieldspec import fields, require, words
 from en_prompt import assert_english
@@ -47,8 +48,14 @@ def examples(goal, move, ratio):
     signals={"orient":"establishing wide", "follow":"tracking chase", "pressure":"conflict reaction",
              "release":"reaction", "reaction":"reaction reverse", "reveal":"reveal prop",
              "contact":"handoff prop", "dialogue":"dialogue reverse"}
-    query=signals[goal]+" "+move.replace("_"," ")
-    rows=search(query,ratio=ratio,curated=True,limit=2)
+    if goal=="fight":
+        rows=search("combat",ratio=ratio,limit=100)
+        rows=[r for r in rows if "combat" in r["matched"]]
+        rows.sort(key=lambda r:("fantasy" in r["tags"],not r.get("mp4"),-r["score"]))
+        rows=rows[:2]
+    else:
+        query=signals[goal]+" "+move.replace("_"," ")
+        rows=search(query,ratio=ratio,curated=True,limit=2)
     return [{k:r[k] for k in ("id","evidence","matched","terms","title","ratio")} for r in rows]
 
 
@@ -56,6 +63,27 @@ def text(v, key):
     s = assert_english(words(v, key), key)
     require(len(s) <= 180 and '\n' not in s and '\r' not in s, key+" 需要单行短语")
     return s
+
+
+@lru_cache(maxsize=1)
+def fight_methods():
+    from fieldspec import load_plan
+    return load_plan(Path(__file__).resolve().parents[1]/"assets/v43/fight-methods.json")
+
+
+def fight_examples(b,move,ratio):
+    import action41
+    scene=" ".join([b.get("shot",""),b.get("blocking",""),action41.directions(b)])
+    fantasy=re.search(r"\b(?:magic|dragon|spell|fantasy|sorcer\w*|xianxia)\b|仙侠|玄幻|魔法|法术",scene,re.I)
+    guides=[dict(id="fight-"+m["key"],evidence="writing-guide",matched=["combat",m["key"]],
+                 title=m["label"],guide=m["guide"],example=m["example"],ratio=ratio,terms=[])
+            for m in fight_methods() if re.search(m["signal"],scene,re.I)]
+    if not guides:
+        guides=[dict(id="fight-basic",evidence="writing-guide",matched=["combat"],title="交锋全景",
+                     guide="先稳住双方位置，标明接触点、反应方向和最后落脚处。",ratio=ratio,terms=[])]
+    if fantasy:
+        return guides[:1]+examples("fight",move,ratio)[:1]
+    return guides[:2]
 
 
 def propose(b, previous=None):
@@ -211,7 +239,10 @@ def review(data):
             if delta*MOVES[l["move"]][2]<0 and not l.get("bridge"):
                 problem("推拉与结束景别相反，需交代人物相对运动")
         start,body=instructions(l)
-        matches=examples(l["goal"],l["move"],data.get("ratio")) if data.get("camera_examples",False) else []
+        matches=[]
+        if data.get("camera_examples",False):
+            matches=(fight_examples(b,l["move"],data.get("ratio")) if kind=="fight" else
+                     examples(l["goal"],l["move"],data.get("ratio")))
         shots.append(dict(beat=i,bind=b.get("bind"),opening=start,direction=body,lens=l,examples=matches,
                           recommended=propose(b)["move"],strategy="protect" if contact else "normal"))
         prev=l

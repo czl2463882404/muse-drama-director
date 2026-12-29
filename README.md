@@ -4,6 +4,14 @@
 
 把一集中文短剧改编成英语竖屏短剧，或从原创剧本开始。用同一份工程管理对白、表演、定妆、道具状态、电影分镜和逐段生成指令。默认先出分镜，不建模。实际生成需要另装 Super Muse 并明确开拍。
 
+## V4.4 · 提示词与表演
+
+[下载和回滚](references/research44.md) · [导演方法](references/directing44.md) · [原创示例](assets/v44/episode.json)
+
+用 Python 3.11 在仓库根目录执行 `python -X utf8 scripts/director.py plan assets/v44/episode.json --out out/night`。打开 `out/night/电影分镜.html`，阅读每条实际请求。示例包括一段电台对白和一场物件特写。普通提示词编译只需标准库。没有提交生成，也未通过线上对照证明画质或额度改善。
+
+新工程在 production 中指定 `"compiler":"4.4"`。首帧与动作分开写，交互可写触发、反馈和落点，切镜或同步需求才用时间段。案例留在导演审阅。旧工程可以继续原编译路径，V4.3 打斗增强版的六阶段工具仍可单独使用。
+
 ## V4.3 摄影指导
 
 [下载可安装版](https://github.com/czl2463882404/muse-drama-director/releases/latest) · [摄影排练与实测](references/camera43.md) · [动作参照](references/motion42.md) · [接触与后果](references/action41.md) · [整集验收](references/production40.md)

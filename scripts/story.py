@@ -126,7 +126,7 @@ def describe(name, a, tag):
 def compile_clip(plan, clip, root, current=None):
     assets = plan.get("assets", {})
     english = en_prompt.english(plan)
-    fields(clip, "id goal mode refs source start beats end_frame sound copy_audio check stage track expect scene casebook wardrobe wardrobe_change match join", "片段")
+    fields(clip, "id goal mode refs source start beats end_frame sound copy_audio check stage track expect scene casebook wardrobe wardrobe_change match join revision", "片段")
     require(clip.get("join","auto") in ("auto","action","reverse","jump"),"join 可选 auto/action/reverse/jump")
     cid = words(clip.get("id"), "片段 id")
     require(cid == clip["id"] and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,55}", cid)
@@ -161,12 +161,23 @@ def compile_clip(plan, clip, root, current=None):
     for i, beat in enumerate(beats):
         loc = f"{cid} 第{i+1}拍"
         fields(beat, "end shot camera opening_camera cut frame speaker line delivery voice offscreen fx vfx light depth changes post "
-                     "zh pause wpm accent focus craft uses learns forgets preserves cue_ids line_reason show_parts still visible_refs acting hold_reason", loc)
+                     "zh pause wpm accent focus craft uses learns forgets preserves cue_ids line_reason show_parts still visible_refs acting hold_reason interaction", loc)
         optional(beat,"acting hold_reason opening_camera",loc)
+        words(beat.get("shot"), loc + ".shot")
+        if "interaction" in beat:
+            require(en_prompt.modern(plan), "interaction 需要 production.compiler 4.4")
+            event = beat["interaction"]
+            fields(event, "trigger response exit", loc)
+            for key in ("trigger", "response"):
+                words(event.get(key), loc+"."+key)
+            optional(event, "exit", loc)
+            if not beat.get("camera") and mode != "previs" and (not i or beat.get("cut")):
+                inferred = en_prompt.camera_for(beat)
+                if inferred:
+                    beat["camera"] = inferred
         if "acting" in beat:
             require(english, "acting 仅用于英文工程")
             en_prompt.assert_english(beat["acting"],loc)
-        words(beat.get("shot"), loc + ".shot")
         require(english or "show_parts" not in beat,loc+" show_parts 需要英语工程")
         optional(beat, "camera frame speaker line delivery voice fx zh accent", loc)
         if {"zh", "pause", "wpm", "accent"}.intersection(beat):
@@ -265,6 +276,8 @@ def compile_clip(plan, clip, root, current=None):
         locks.apply(plan,clip,design,tags)
         direct_cases(plan,clip,design,times)
         body = en_prompt.render(plan, clip, mode, refs, tags, voices, design, times)
+        if en_prompt.modern(plan):
+            en_prompt.review(clip, warnings)
         request = en_prompt.video_request(plan["ratio"], duration, mode, files, body)
     else:
         body, request = chinese_prompt(plan, clip, mode, refs, tags, voices, design, times, duration, files)
@@ -272,6 +285,9 @@ def compile_clip(plan, clip, root, current=None):
         warnings.append("正文里含其他工具的素材标记或模型名，请移除并用本计划的素材名引用")
     item = dict(id=cid, mode=mode, duration=duration, ratio=plan["ratio"], files=files,
                 times=times, prompt=body, request=request, warnings=warnings, clip=clip, design=design)
+    if "revision" in clip:
+        require(en_prompt.modern(plan), "回片修订需使用 4.4 编译器")
+        en_prompt.compare_take(item, root)
     if english:
         item["locale"] = plan.get("locale", "en")
     return item
@@ -336,6 +352,13 @@ def compile_plan(plan, root):
         from art import resolve
         resolve(plan)
     production = plan.get("production", {})
+    if "compiler" in production:
+        require(production["compiler"] == "4.4", "未知提示词编译器")
+        plan.setdefault("locale", "en-US")
+        require(en_prompt.english(plan), "4.4 使用英文请求，中文旧工程沿用原编译器")
+        plan.setdefault("ratio", "9:16")
+        production.setdefault("storyboards", "auto")
+        production.setdefault("casebook", "suggest")
     vertical = production.get("route") in ("A","B") and str(production.get("platform", "")).lower() == "tiktok"
     plan.setdefault("ratio", "9:16" if vertical else "16:9")
     words(plan.get("title"), "title")

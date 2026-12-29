@@ -1,0 +1,44 @@
+[
+  {
+    "key": "evade",
+    "label": "落空后反制",
+    "signal": "\\b(?:duck\\w*|dip\\w*|miss\\w*|evad\\w*|slip\\w*)\\b|闪避|挥空|躲开",
+    "guide": "先让观众看见攻击落空，守方脚步站稳后再回应。两人换位须同框可见。",
+    "example": "The sleeve passes through empty space. The defender plants one foot and turns back into profile."
+  },
+  {
+    "key": "redirect",
+    "label": "借势转向",
+    "signal": "\\b(?:redirect\\w*|forearm|momentum|guide\\w*|rush\\w*|lung\\w*)\\b|借力|前冲|前臂|转向",
+    "guide": "保留来向和退出路线。手先离开，冲势才把对手带到落点。",
+    "example": "The runner keeps moving screen right as the guide steps out of the way. The runner reaches the cushion alone."
+  },
+  {
+    "key": "breakaway",
+    "label": "碰撞和道具破碎",
+    "signal": "\\b(?:shatter\\w*|bottle|glass|breakaway|fragments)\\b|酒瓶|碎裂|碎片",
+    "guide": "道具从哪来，碰到什么，离手后落在哪里，三处都能指出。下一拍只出现残片。",
+    "example": "The stage prop meets the post, breaks at that point and falls. The performer opens an empty hand."
+  },
+  {
+    "key": "release",
+    "label": "持物与脱手",
+    "signal": "\\b(?:baton|wrist|disarm\\w*|drops?|loosen\\w*)\\b|短棍|夺棍|脱手|腕",
+    "guide": "锁定持物侧和支撑脚。只安排一次松手，物件落地后禁止重置。",
+    "example": "The sleeve bunches under the hand. Fingers open. The rubber prop drops once, bounces and stays on the mat."
+  },
+  {
+    "key": "weight",
+    "label": "重心转移和落地",
+    "signal": "\\b(?:landing|fall\\w*|vest|shove\\w*|push\\w*|shoulder|pad\\w*|mitt)\\b|落地|落座|失衡|推开|护垫",
+    "guide": "先给两人一个可站立的平面，说明接触面变化和接住重量的具体位置。",
+    "example": "The padding gives slightly. The other performer takes a recovery step before the bench catches their weight."
+  },
+  {
+    "key": "ensemble",
+    "label": "群演接力",
+    "signal": "\\b(?:group|crowd|others|next fighter|second attacker)\\b|群演|群战|围攻",
+    "guide": "前景争夺一条通路，第二人同时切断退路或被同伴挡住，远处人先避让后回看。用动作接力，避免依次等候。",
+    "example": "One closes the exit as the first rush blocks his path. A witness pulls the chair clear."
+  }
+]

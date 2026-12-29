@@ -42,6 +42,9 @@ def bind(project):
     production=draft["production"]
     # 仅在按集新编时补默认值，已保存计划按原附件顺序重编。
     production.setdefault("storyboards","auto")
+    if production.get("compiler") == "4.4":
+        draft.setdefault("locale","en-US")
+        draft.setdefault("ratio","9:16")
     shared=load_plan(inside(project,draft["bible"])) if "bible" in draft else {}
     if not any(k in draft or k in shared for k in ("look","style_prompt")):
         production.setdefault("style","live")
@@ -116,4 +119,3 @@ def main(argv=None):
 
 if __name__=="__main__":
     print(json.dumps(main(),ensure_ascii=False,indent=2))
-

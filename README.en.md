@@ -4,6 +4,10 @@
 
 An independent agent skill for English-language vertical dramas. Adapt a licensed episode or start with an original script. Track character references, wardrobe changes, props, dialogue timing and continuity across shots. The default workflow uses cinematic stills without 3D modeling.
 
+## V4.4 prompt direction
+
+Run `python -X utf8 scripts/director.py plan assets/v44/episode.json --out out/night` with Python 3.11. Read the actual image and video requests in the output folder. New projects use `"compiler":"4.4"` under production. A still describes the opening, an interaction can specify cause and response, and shots with cuts or synchronized action use time ranges. Existing projects keep their previous compiler. See the [director guide](references/directing44.md) and [installation notes](references/research44.md). Offline tests do not establish generated video quality.
+
 ## V4.3 camera direction
 
 Plan a primary move, framing, screen direction, focus and performance beats. Bind the shot plan to actual frame ranges and inspect background motion and focus changes in a local report. Measurements require visual review. See the [camera guide](references/camera43.md) and [action references](references/motion42.md).
